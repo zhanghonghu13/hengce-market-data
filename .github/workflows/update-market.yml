@@ -39,3 +39,4 @@ jobs:
           git add market.json
           git commit -m "Update A-share market snapshot"
           git push
+          curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/market.json"
