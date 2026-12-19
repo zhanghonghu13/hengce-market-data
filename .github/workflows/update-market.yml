@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "30 8 * * 1-5"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - fetch_market.py
+      - .github/workflows/update-market.yml
 
 permissions:
   contents: write
@@ -23,20 +28,21 @@ jobs:
           python-version: "3.13"
       - name: Install AKShare
         run: python -m pip install akshare==1.20.82
-      - name: Fetch the latest 50-stock snapshot
+      - name: Fetch the full-market snapshot and deep pool
         run: python fetch_market.py
         env:
-          MARKET_STOCK_COUNT: "50"
+          MARKET_DEEP_COUNT: "80"
           PYTHONIOENCODING: utf-8
       - name: Commit only changed market data
         run: |
-          if [[ -z "$(git status --porcelain -- market.json)" ]]; then
+          if [[ -z "$(git status --porcelain -- market.json screener.json)" ]]; then
             echo "No new trading data; skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add market.json
+          git add market.json screener.json
           git commit -m "Update A-share market snapshot"
           git push
           curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/market.json"
+          curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/screener.json"
