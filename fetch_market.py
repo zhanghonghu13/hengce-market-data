@@ -1,8 +1,10 @@
+import hashlib
 import json
 import math
 import os
 import re
 import statistics
+import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -14,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT
 OUTPUT_MARKET = OUTPUT_DIR / "market.json"
 OUTPUT_SCREENER = OUTPUT_DIR / "screener.json"
+OUTPUT_MANIFEST = OUTPUT_DIR / "manifest.json"
 
 # 实际持仓：即使不在粗筛前 DEEP_LIMIT 名内，也要追加进深度池
 HOLDINGS = ("sh600103", "sh601899", "sz002685")
@@ -687,6 +690,84 @@ def write_json(path: Path, payload: dict) -> int:
     return len(text.encode("utf-8"))
 
 
+def sha256_file(path: Path) -> tuple[str, int]:
+    """按文件原始字节计算 sha256（小写十六进制）与字节数。"""
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+            size += len(chunk)
+    return digest.hexdigest(), size
+
+
+def manifest_version(market_hash: str, screener_hash: str) -> str:
+    """版本号 = 两个数据文件 hash 的组合 sha256；任一文件变化都会产生新 version。"""
+    return hashlib.sha256(f"{market_hash}:{screener_hash}".encode("ascii")).hexdigest()
+
+
+def build_manifest(market_hash: str, market_bytes: int, screener_hash: str, screener_bytes: int, generated_at: str, data_as_of: str | None) -> dict:
+    return {
+        "version": manifest_version(market_hash, screener_hash),
+        "generatedAt": generated_at,
+        "dataAsOf": data_as_of,
+        "marketHash": market_hash,
+        "screenerHash": screener_hash,
+        "marketBytes": market_bytes,
+        "screenerBytes": screener_bytes,
+    }
+
+
+def _manifest_matches(existing, market_hash: str, screener_hash: str) -> bool:
+    return (
+        isinstance(existing, dict)
+        and existing.get("marketHash") == market_hash
+        and existing.get("screenerHash") == screener_hash
+    )
+
+
+def sync_manifest(generated_at: str, data_as_of: str | None, data_changed: bool) -> None:
+    """按磁盘上 market.json / screener.json 的原始字节生成或校验 manifest.json。
+
+    - 任一数据文件本次有变化（data_changed=True）：写 manifest.json（version 随之变化）。
+    - 数据文件均 NO_CHANGE 且现有 manifest 的两个 hash 与磁盘文件一致：不改写 manifest，打印 NO_CHANGE。
+    - 数据文件均 NO_CHANGE 但 manifest 缺失或 hash 不一致：只补写 manifest.json，不改写数据文件。
+    """
+    for path in (OUTPUT_MARKET, OUTPUT_SCREENER):
+        if not path.exists():
+            raise RuntimeError(f"缺少 {path.name}，无法生成 manifest.json")
+    market_hash, market_bytes = sha256_file(OUTPUT_MARKET)
+    screener_hash, screener_bytes = sha256_file(OUTPUT_SCREENER)
+    existing = load_json(OUTPUT_MANIFEST)
+    if not data_changed and _manifest_matches(existing, market_hash, screener_hash):
+        print(
+            f"NO_CHANGE: manifest.json 的 marketHash/screenerHash 与磁盘文件一致（version={existing.get('version')}），未改写任何文件",
+            flush=True,
+        )
+        return
+    manifest = build_manifest(market_hash, market_bytes, screener_hash, screener_bytes, generated_at, data_as_of)
+    size = write_json(OUTPUT_MANIFEST, manifest)
+    reason = "数据文件有变化" if data_changed else "现有 manifest 缺失或与磁盘文件 hash 不一致"
+    print(
+        f"已写入 {OUTPUT_MANIFEST}（{size} 字节，{reason}）：version={manifest['version']}，dataAsOf={data_as_of}，"
+        f"market.json {market_bytes} 字节，screener.json {screener_bytes} 字节",
+        flush=True,
+    )
+
+
+def manifest_only() -> None:
+    """只校验/补写 manifest.json：不抓取网络、不改写 market.json 与 screener.json。"""
+    now = datetime.now(timezone(timedelta(hours=8)))
+    generated_at = now.isoformat(timespec="seconds")
+    data_as_of = None
+    for path in (OUTPUT_MARKET, OUTPUT_SCREENER):
+        payload = load_json(path)
+        if isinstance(payload, dict) and isinstance(payload.get("dataAsOf"), str):
+            data_as_of = payload["dataAsOf"]
+            break
+    sync_manifest(generated_at, data_as_of, data_changed=False)
+
+
 def main() -> None:
     started = time.time()
     limit = deep_limit()
@@ -829,28 +910,34 @@ def main() -> None:
         "stocks": screener_stocks,
     }
 
-    # 5) NO_CHANGE：同时比较 market.json 与 screener.json（忽略 generatedAt），均无变化则都不改写
+    # 5) NO_CHANGE：同时比较 market.json 与 screener.json（忽略 generatedAt），无变化的数据文件不改写
     market_changed = not (isinstance(previous_market, dict) and _comparable(previous_market) == _comparable(market_payload))
     screener_changed = not (isinstance(previous_screener, dict) and _comparable(previous_screener) == _comparable(screener_payload))
     elapsed = time.time() - started
     if not market_changed and not screener_changed:
-        print(f"NO_CHANGE: market.json 的股票/研究/筛选元数据与 screener.json 均无变化，未改写任何文件（耗时 {elapsed:.1f}s）", flush=True)
-        return
-    if market_changed:
-        size = write_json(OUTPUT_MARKET, market_payload)
-        print(
-            f"已写入 {OUTPUT_MARKET}（{size / 1024 / 1024:.2f} MB）：{len(stocks)} 只深度池行情，失败 {len(failures)} 只（其中旧历史兜底 {len(stale_codes)} 只），研究 {len(targets)} 只，研究问题 {len(research_failures)} 项",
-            flush=True,
-        )
+        print(f"NO_CHANGE: market.json 的股票/研究/筛选元数据与 screener.json 均无变化，未改写数据文件（耗时 {elapsed:.1f}s）", flush=True)
     else:
-        print("market.json 内容无变化，未改写", flush=True)
-    if screener_changed:
-        size = write_json(OUTPUT_SCREENER, screener_payload)
-        print(f"已写入 {OUTPUT_SCREENER}（{size / 1024 / 1024:.2f} MB）：全市场有效样本 {len(screener_stocks)} 只，深度池 {len(deep_codes)} 只（粗筛前 {limit} + 持仓/自选补充）", flush=True)
-    else:
-        print("screener.json 内容无变化，未改写", flush=True)
-    print(f"完成，总耗时 {elapsed:.1f}s", flush=True)
+        if market_changed:
+            size = write_json(OUTPUT_MARKET, market_payload)
+            print(
+                f"已写入 {OUTPUT_MARKET}（{size / 1024 / 1024:.2f} MB）：{len(stocks)} 只深度池行情，失败 {len(failures)} 只（其中旧历史兜底 {len(stale_codes)} 只），研究 {len(targets)} 只，研究问题 {len(research_failures)} 项",
+                flush=True,
+            )
+        else:
+            print("market.json 内容无变化，未改写", flush=True)
+        if screener_changed:
+            size = write_json(OUTPUT_SCREENER, screener_payload)
+            print(f"已写入 {OUTPUT_SCREENER}（{size / 1024 / 1024:.2f} MB）：全市场有效样本 {len(screener_stocks)} 只，深度池 {len(deep_codes)} 只（粗筛前 {limit} + 持仓/自选补充）", flush=True)
+        else:
+            print("screener.json 内容无变化，未改写", flush=True)
+
+    # 6) manifest.json：按磁盘原始字节记录 market.json / screener.json 的 sha256、大小与组合版本
+    sync_manifest(generated_at, data_as_of, market_changed or screener_changed)
+    print(f"完成，总耗时 {time.time() - started:.1f}s", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    if "--manifest-only" in sys.argv[1:]:
+        manifest_only()
+    else:
+        main()

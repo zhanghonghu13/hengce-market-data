@@ -35,14 +35,15 @@ jobs:
           PYTHONIOENCODING: utf-8
       - name: Commit only changed market data
         run: |
-          if [[ -z "$(git status --porcelain -- market.json screener.json)" ]]; then
+          if [[ -z "$(git status --porcelain -- market.json screener.json manifest.json)" ]]; then
             echo "No new trading data; skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add market.json screener.json
+          git add market.json screener.json manifest.json
           git commit -m "Update A-share market snapshot"
           git push
           curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/market.json"
           curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/screener.json"
+          curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/manifest.json"
