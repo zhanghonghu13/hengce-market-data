@@ -1,0 +1,41 @@
+name: Update A-share market snapshot
+
+on:
+  schedule:
+    - cron: "30 8 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-snapshot
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install AKShare
+        run: python -m pip install akshare==1.20.82
+      - name: Fetch the latest 50-stock snapshot
+        run: python fetch_market.py
+        env:
+          MARKET_STOCK_COUNT: "50"
+          PYTHONIOENCODING: utf-8
+      - name: Commit only changed market data
+        run: |
+          if [[ -z "$(git status --porcelain -- market.json)" ]]; then
+            echo "No new trading data; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market.json
+          git commit -m "Update A-share market snapshot"
+          git push
