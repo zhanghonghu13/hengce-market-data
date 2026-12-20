@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 import math
@@ -44,8 +45,8 @@ FILTER_NOTES = [
     "量价 VolumePrice 25%：量比甜点映射×0.40（1.0–2.5 倍较优）+ 换手率甜点映射×0.25（2.5%–6% 较优）+ 量价配合×0.35（50 + 50×涨跌方向×量比相对 1 倍的扩张：放量上涨加分、放量下跌减分）",
     "波动 Volatility 20%：有效振幅 = max(当日振幅, |当日涨跌幅|)，横截面百分位越低越好；|涨跌幅| 超过 7%、有效振幅超过 10% 后线性扣分，避免异常波动",
     "流动性 Liquidity 20%：ln(成交额)×0.6 + ln(流通市值)×0.4，分别按中位数/MAD 稳健标准化并截断在 ±2.5 后线性映射到 0–100",
-    "综合分 = 0.35×动量 + 0.25×量价 + 0.20×波动 + 0.20×流动性（因子保留 1 位小数，综合分保留 2 位）；按综合分降序、代码升序排名；前 N 名 + 实际持仓 + 临时自选（MARKET_EXTRA_SYMBOLS）进入深度池",
-    "口径与声明：涨跌幅/换手率/振幅为百分数数值（2.02 即 +2.02%），成交额/总市值/流通市值为元，量比为倍；全部来自腾讯实时快照；分数只用于规则排序、缩小研究范围，不代表上涨概率或收益，不构成投资建议",
+    "研究观察分 = 0.35×动量 + 0.25×量价 + 0.20×波动 + 0.20×流动性（因子保留 1 位小数，观察分保留 2 位）；按观察分降序、代码升序做研究排序；前 N 名 + 实际持仓 + 临时自选（MARKET_EXTRA_SYMBOLS）进入研究池，仅决定后续行情覆盖，不是推荐名单",
+    "口径与声明：涨跌幅/换手率/振幅为百分数数值（2.02 即 +2.02%），成交额/总市值/流通市值为元，量比为倍；全部来自腾讯实时快照；当前因子权重未通过样本外验证，观察分只用于研究排序、缩小观察范围，不代表上涨概率或收益，不应单独作为买入依据",
 ]
 
 # 第二层：深度池行情（腾讯 qfq 日 K，基础历史 2024 起 + 每日增量合并）
@@ -690,6 +691,38 @@ def write_json(path: Path, payload: dict) -> int:
     return len(text.encode("utf-8"))
 
 
+def write_archive_json(path: Path, payload: dict) -> bool:
+    if path.exists():
+        try:
+            with gzip.open(path, "rt", encoding="utf-8") as handle:
+                existing = json.load(handle)
+            if isinstance(existing, dict) and _comparable(existing) == _comparable(payload):
+                print(f"归档无变化：{path.relative_to(ROOT)}", flush=True)
+                return False
+        except Exception as error:
+            print(f"读取旧归档 {path} 失败，将重新生成: {error}", flush=True)
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    compressed = gzip.compress(text.encode("utf-8"), compresslevel=9, mtime=0)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(compressed)
+    print(f"已归档 {path.relative_to(ROOT)}（{len(compressed) / 1024:.1f} KiB）", flush=True)
+    return True
+
+
+def archive_daily_snapshots(data_as_of: str, generated_at: str, spot_records: list[dict], screener_payload: dict) -> None:
+    archive_dir = OUTPUT_DIR / "archive"
+    spot_payload = {
+        "source": "AKShare",
+        "provider": "腾讯行情 / stock_zh_a_spot_tx（过滤前沪深京全市场快照）",
+        "generatedAt": generated_at,
+        "dataAsOf": data_as_of,
+        "marketCount": len(spot_records),
+        "stocks": spot_records,
+    }
+    write_archive_json(archive_dir / "spot" / f"{data_as_of}.json.gz", spot_payload)
+    write_archive_json(archive_dir / "screener" / f"{data_as_of}.json.gz", screener_payload)
+
+
 def sha256_file(path: Path) -> tuple[str, int]:
     """按文件原始字节计算 sha256（小写十六进制）与字节数。"""
     digest = hashlib.sha256()
@@ -909,6 +942,8 @@ def main() -> None:
         },
         "stocks": screener_stocks,
     }
+
+    archive_daily_snapshots(data_as_of, generated_at, spot_records, screener_payload)
 
     # 5) NO_CHANGE：同时比较 market.json 与 screener.json（忽略 generatedAt），无变化的数据文件不改写
     market_changed = not (isinstance(previous_market, dict) and _comparable(previous_market) == _comparable(market_payload))
