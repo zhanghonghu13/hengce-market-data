@@ -50,7 +50,7 @@ def session():
 
 def fetch_bars(code: str, start: str, end: str) -> list:
     ticker = symbol(code)
-    params = {"param": f"{ticker},day,{start},{end},45,qfq"}
+    params = {"param": f"{ticker},day,{start},{end},100,qfq"}
     last_error = None
     for attempt in range(3):
         try:
@@ -271,6 +271,13 @@ def select_with_buffer(eligible: list[tuple[float, str]], top_n: int, held_codes
     return selected
 
 
+def ma20_above_ma60(bars: list[dict]) -> bool:
+    if len(bars) < 60:
+        return False
+    closes = np.array([bar["close"] for bar in bars[-60:]], dtype=float)
+    return bool(np.isfinite(closes).all() and closes[-20:].mean() > closes.mean())
+
+
 def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, listing: dict[str, str], industries: dict[str, str], bars_by_code: dict[str, list], previous_holdings: dict[str, set[str]]) -> dict:
     codes = sorted(names)
     amount20 = np.full(len(codes), np.nan)
@@ -278,7 +285,7 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
     industry_values = np.array([industries.get(code, "UNKNOWN") for code in codes], dtype=object)
     for index, code in enumerate(codes):
         bars = [bar for bar in bars_by_code.get(code, []) if bar["date"] <= signal_date and bar["amount"] and bar["amount"] > 0]
-        if len(bars) < 20 or bars[-1]["date"] != signal_date:
+        if len(bars) < 60 or bars[-1]["date"] != signal_date or not ma20_above_ma60(bars):
             continue
         latest = bars[-1]
         amount20[index] = math.log(np.mean([bar["amount"] for bar in bars[-20:]]))
@@ -308,7 +315,7 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
         selected = sorted(select_with_buffer(eligible, top_n, previous_holdings.get(name, set())))
         targets[name] = {
             "asOf": signal_date, "codes": selected, "weights": capped_weights(selected, industries, max_weight),
-            "note": "最新交易日收盘信号目标及封顶后权重，由云端每日任务生成",
+            "note": "每日收盘信号，MA20>MA60 且满足多因子排名；组合每5个交易日调仓",
         }
     return targets
 
@@ -337,7 +344,7 @@ def main() -> int:
     atomic_write(NAMES_PATH, all_names)
     listing = listing_dates()
     industries = industry_map()
-    start = str((datetime.fromisoformat(signal_date).date() - timedelta(days=65)).isoformat())
+    start = str((datetime.fromisoformat(signal_date).date() - timedelta(days=160)).isoformat())
     bars_by_code = {}
     failures = []
     codes = sorted(names)
@@ -379,8 +386,8 @@ def main() -> int:
         previous_holdings["UPGRADE_NOBJ_100K_N40"] = set(shadow.get("holdings", {}))
     targets = build_targets(names, calendar, signal_date, listing, industries, bars_by_code, previous_holdings)
     payload = {
-        "version": "multifactor-cloud-targets-v2-daily", "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；日频；排名缓冲25%；行业上限25%",
+        "version": "multifactor-cloud-targets-v3-ma-n5", "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所；每日计算/5交易日调仓；排名缓冲25%；行业上限25%",
         "coverage": {"universe": len(codes), "fetched": len(bars_by_code), "successRatio": coverage, "signalRatio": signal_coverage, "failures": failures[:100]},
         "names": names, "latestSignalTargets": targets,
     }

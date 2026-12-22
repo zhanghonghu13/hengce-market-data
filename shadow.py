@@ -73,7 +73,7 @@ def affordable(cash: float, price: float) -> int:
 
 
 def volume_cap(candle: dict[str, Any]) -> int:
-    return max(0, int(candle["volumeShares"] * MAX_VOLUME_PARTICIPATION // LOT) * LOT)
+    return max(0, int(candle.get("signalVolumeShares", 0) * MAX_VOLUME_PARTICIPATION // LOT) * LOT)
 
 
 def process_day(state: dict[str, Any], day: str, market: dict[str, dict[str, Any]], benchmark_close: float, names: dict[str, str]) -> dict[str, Any]:
@@ -201,7 +201,7 @@ def process_day(state: dict[str, Any], day: str, market: dict[str, dict[str, Any
             state["trades"].append(trade)
             state["orders"].append({key: trade[key] for key in ("date", "signalDate", "code", "side")} | {"status": "FILLED", "quantity": quantity})
         state["currentTargets"] = {"signalDate": signal_date, "weights": weights}
-        state["currentSignalDate"] = signal_date
+        state["executedSignalDate"] = signal_date
         state["pendingRebalance"] = None
 
     for code, candle in market.items():

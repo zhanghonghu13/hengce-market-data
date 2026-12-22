@@ -20,6 +20,8 @@ STRATEGY_PATH = ROOT / "multifactor-targets.json"
 SCREENER_PATH = ROOT / "screener.json"
 UNIVERSE_PATH = ROOT / "universe-names.json"
 TARGET_NAME = "UPGRADE_NOBJ_100K_N40"
+STRATEGY_VERSION = "daily-ma20-ma60-n5-v1"
+REBALANCE_EVERY = 5
 
 if os.name == "nt":
     sys.stdout.reconfigure(encoding="utf-8")
@@ -28,6 +30,14 @@ if os.name == "nt":
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def scheduled_rebalance(benchmark: dict[str, float], anchor: str, signal_date: str) -> bool:
+    positions = {day: index for index, day in enumerate(sorted(benchmark))}
+    if anchor not in positions or signal_date not in positions:
+        return False
+    distance = positions[signal_date] - positions[anchor]
+    return distance >= 0 and distance % REBALANCE_EVERY == 0
 
 
 def atomic_write(path: Path, payload: dict) -> None:
@@ -103,7 +113,7 @@ def public_view(state: dict, names: dict[str, str], warnings: list[str]) -> dict
             "costTotal": holding["costTotal"], "unrealizedPnl": round(market_value - holding["costTotal"], 2),
             "weight": market_value / equity if equity > 0 else 0.0,
         })
-    target = state.get("pendingRebalance") or state.get("currentTargets") or {"signalDate": state["currentSignalDate"], "weights": {}}
+    target = state.get("latestTargets") or state.get("pendingRebalance") or state.get("currentTargets") or {"signalDate": state["currentSignalDate"], "weights": {}}
     target_st = sorted(code for code in target["weights"] if "ST" in names.get(code, "").upper())
     holding_st = sorted(code for code in state["holdings"] if "ST" in names.get(code, "").upper())
     view_warnings = list(warnings)
@@ -114,8 +124,8 @@ def public_view(state: dict, names: dict[str, str], warnings: list[str]) -> dict
         "dataAsOf": state["lastProcessedDate"], "deploymentDate": state["deploymentDate"],
         "strategy": {
             "name": "多因子改进版 · 10万影子盘", "initialCash": state["initialCash"],
-            "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；Top40；日频；排名缓冲25%",
-            "execution": "T日收盘信号，T+1未复权开盘价，100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，成交量上限10%",
+            "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所；Top40；每日计算/5交易日调仓；排名缓冲25%",
+            "execution": "每日更新名单，每5个交易日按T日收盘信号在T+1未复权开盘价调仓，100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，信号日成交量上限10%",
         },
         "validation": {key: summary[key] for key in ("liveDays", "backfillDays", "targetDays", "progress")},
         "metrics": summary, "holdings": holdings,
@@ -138,16 +148,30 @@ def main() -> int:
     today = str(date.today())
     names = load_names()
     target = load_target()
-    benchmark = fetch_benchmark(target["asOf"], today)
+    state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else None
+    benchmark_start = target["asOf"]
+    if state:
+        benchmark_start = min(benchmark_start, state["lastProcessedDate"], state.get("rebalanceAnchorDate", target["asOf"]))
+    benchmark = fetch_benchmark(benchmark_start, today)
     if target["asOf"] not in benchmark:
         raise RuntimeError("基准缺少信号日收盘，拒绝初始化影子盘")
-    if STATE_PATH.exists():
-        state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
-        if target["asOf"] > state["currentSignalDate"]:
-            state["pendingRebalance"] = {"signalDate": target["asOf"], "weights": target["weights"]}
-            state["currentSignalDate"] = target["asOf"]
-    else:
+    if state is None:
         state = new_account(target, today, benchmark[target["asOf"]])
+    elif state.get("strategyVersion") == STRATEGY_VERSION and state["rebalanceAnchorDate"] not in benchmark:
+        raise RuntimeError("基准缺少调仓锚点，拒绝更新影子盘")
+
+    latest_target = {"signalDate": target["asOf"], "weights": target["weights"]}
+    state["latestTargets"] = latest_target
+    if state.get("strategyVersion") != STRATEGY_VERSION:
+        state["strategyVersion"] = STRATEGY_VERSION
+        state["rebalanceEvery"] = REBALANCE_EVERY
+        state["rebalanceAnchorDate"] = target["asOf"]
+        state["currentSignalDate"] = target["asOf"]
+        state["pendingRebalance"] = latest_target
+    elif target["asOf"] > state["currentSignalDate"]:
+        state["currentSignalDate"] = target["asOf"]
+        if scheduled_rebalance(benchmark, state["rebalanceAnchorDate"], target["asOf"]):
+            state["pendingRebalance"] = latest_target
 
     codes = set(state["marketCache"]) | set(state["holdings"]) | set(target["codes"])
     if state.get("currentTargets"):
@@ -169,6 +193,11 @@ def main() -> int:
     processed = []
     for day in sorted(day for day in benchmark if state["lastProcessedDate"] < day <= today):
         market = {code: candles[day] for code, candles in market_by_code.items() if day in candles}
+        pending = state.get("pendingRebalance")
+        if pending and pending["signalDate"] < day:
+            for code, candle in market.items():
+                signal_candle = market_by_code[code].get(pending["signalDate"])
+                candle["signalVolumeShares"] = signal_candle["volumeShares"] if signal_candle else 0
         state = process_day(state, day, market, benchmark[day], names)
         processed.append(day)
     warnings.extend(f"数据缺口：{code} 缺少部分交易日，订单可能跳过" for code, candles in market_by_code.items() if len(candles) < len(benchmark))
