@@ -260,7 +260,18 @@ def capped_weights(codes: list[str], industries: dict[str, str], max_weight: flo
     return {code: round(weights[index], 8) for index, code in enumerate(codes)}
 
 
-def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, listing: dict[str, str], industries: dict[str, str], bars_by_code: dict[str, list]) -> dict:
+def select_with_buffer(eligible: list[tuple[float, str]], top_n: int, held_codes: set[str]) -> list[str]:
+    selected = [code for _, code in eligible[:top_n]]
+    threshold = math.floor(top_n * 1.25)
+    ranks = {code: rank for rank, (_, code) in enumerate(eligible)}
+    for code in sorted(held_codes):
+        rank = ranks.get(code)
+        if rank is not None and rank < threshold and code not in selected:
+            selected.append(code)
+    return selected
+
+
+def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, listing: dict[str, str], industries: dict[str, str], bars_by_code: dict[str, list], previous_holdings: dict[str, set[str]]) -> dict:
     codes = sorted(names)
     amount20 = np.full(len(codes), np.nan)
     market_cap = np.full(len(codes), np.nan)
@@ -279,13 +290,14 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
     size_factor = neutralize(raw_size, industry_values, market_cap, False)
     score = 0.5 * size_factor - 0.5 * amt_factor
     eligible = []
+    signal_position = bisect.bisect_right(calendar, signal_date)
     for index, code in enumerate(codes):
         if not np.isfinite(score[index]) or code.startswith(("4", "8", "92")):
             continue
         listed = listing.get(code)
         if not listed:
             continue
-        age = len(calendar) - bisect.bisect_left(calendar, listed)
+        age = signal_position - bisect.bisect_left(calendar, listed)
         if age >= 250:
             eligible.append((float(score[index]), code))
     eligible.sort(key=lambda item: (-item[0], item[1]))
@@ -293,7 +305,7 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
         raise RuntimeError(f"没有符合规则的目标股票：amount={int(np.isfinite(amount20).sum())}, amt={int(np.isfinite(amt_factor).sum())}, size={int(np.isfinite(size_factor).sum())}, score={int(np.isfinite(score).sum())}, listing={len(listing)}")
     targets = {}
     for name, top_n, max_weight in (("UPGRADE_NOBJ_1M_N50", 50, 0.04), ("UPGRADE_NOBJ_100K_N40", 40, 0.06)):
-        selected = sorted(code for _, code in eligible[:top_n])
+        selected = sorted(select_with_buffer(eligible, top_n, previous_holdings.get(name, set())))
         targets[name] = {
             "asOf": signal_date, "codes": selected, "weights": capped_weights(selected, industries, max_weight),
             "note": "上月末收盘信号目标及封顶后权重，由云端月度任务生成",
@@ -354,10 +366,18 @@ def main() -> int:
     signal_coverage = date_counts[signal_date] / len(codes)
     if not args.sample and (coverage < 0.85 or signal_coverage < 0.75):
         raise RuntimeError(f"行情覆盖不足：成功 {coverage:.1%}，信号日 {signal_coverage:.1%}，不替换目标")
-    targets = build_targets(names, calendar, signal_date, listing, industries, bars_by_code)
+    previous_holdings = {
+        name: set(previous.get("latestSignalTargets", {}).get(name, {}).get("codes", []))
+        for name in ("UPGRADE_NOBJ_1M_N50", "UPGRADE_NOBJ_100K_N40")
+    }
+    shadow_path = ROOT / "shadow-100k.json"
+    if shadow_path.exists() and not args.sample:
+        shadow = json.loads(shadow_path.read_text(encoding="utf-8"))
+        previous_holdings["UPGRADE_NOBJ_100K_N40"] = set(shadow.get("holdings", {}))
+    targets = build_targets(names, calendar, signal_date, listing, industries, bars_by_code, previous_holdings)
     payload = {
         "version": "multifactor-cloud-targets-v1", "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；月频；行业上限25%",
+        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；月频；排名缓冲25%；行业上限25%",
         "coverage": {"universe": len(codes), "fetched": len(bars_by_code), "successRatio": coverage, "signalRatio": signal_coverage, "failures": failures[:100]},
         "names": names, "latestSignalTargets": targets,
     }
