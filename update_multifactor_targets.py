@@ -18,6 +18,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "multifactor-targets.json"
+VERSION = "multifactor-cloud-targets-v3-ma-n5"
 NAMES_PATH = ROOT / "universe-names.json"
 LISTING_PATH = ROOT / "listing-dates.json"
 INDUSTRY_PATH = ROOT / "industry-map.json"
@@ -299,7 +300,7 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
     eligible = []
     signal_position = bisect.bisect_right(calendar, signal_date)
     for index, code in enumerate(codes):
-        if not np.isfinite(score[index]) or code.startswith(("4", "8", "92")):
+        if not np.isfinite(score[index]) or code.startswith(("4", "8", "92", "688", "689")):
             continue
         listed = listing.get(code)
         if not listed:
@@ -334,7 +335,7 @@ def main() -> int:
     signal_date = max(available_days)
     previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     previous_date = previous.get("latestSignalTargets", {}).get("UPGRADE_NOBJ_100K_N40", {}).get("asOf", "")
-    if not args.force and not args.sample and previous_date >= signal_date:
+    if not args.force and not args.sample and previous.get("version") == VERSION and previous_date >= signal_date:
         print(f"[multifactor] 最新交易日信号 {previous_date} 已生成，保留当前目标", flush=True)
         return 0
     names = current_universe()
@@ -370,7 +371,7 @@ def main() -> int:
     if not eligible_dates:
         raise RuntimeError("没有覆盖率达到 75% 的共同信号日，不替换目标")
     signal_date = max(eligible_dates)
-    if not args.force and not args.sample and previous_date >= signal_date:
+    if not args.force and not args.sample and previous.get("version") == VERSION and previous_date >= signal_date:
         print(f"[multifactor] 共同信号日 {signal_date} 未超过现有 {previous_date}，不回滚目标", flush=True)
         return 0
     signal_coverage = date_counts[signal_date] / len(codes)
@@ -386,8 +387,8 @@ def main() -> int:
         previous_holdings["UPGRADE_NOBJ_100K_N40"] = set(shadow.get("holdings", {}))
     targets = build_targets(names, calendar, signal_date, listing, industries, bars_by_code, previous_holdings)
     payload = {
-        "version": "multifactor-cloud-targets-v3-ma-n5", "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所；每日计算/5交易日调仓；排名缓冲25%；行业上限25%",
+        "version": VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所/科创板；每日计算/5交易日调仓；排名缓冲25%；行业上限25%",
         "coverage": {"universe": len(codes), "fetched": len(bars_by_code), "successRatio": coverage, "signalRatio": signal_coverage, "failures": failures[:100]},
         "names": names, "latestSignalTargets": targets,
     }

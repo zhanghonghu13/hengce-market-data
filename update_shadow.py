@@ -124,7 +124,7 @@ def public_view(state: dict, names: dict[str, str], warnings: list[str]) -> dict
         "dataAsOf": state["lastProcessedDate"], "deploymentDate": state["deploymentDate"],
         "strategy": {
             "name": "多因子改进版 · 10万影子盘", "initialCash": state["initialCash"],
-            "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所；Top40；每日计算/5交易日调仓；排名缓冲25%",
+            "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所/科创板；Top40；每日计算/5交易日调仓；排名缓冲25%",
             "execution": "每日更新名单，每5个交易日按T日收盘信号在T+1未复权开盘价调仓，100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，信号日成交量上限10%",
         },
         "validation": {key: summary[key] for key in ("liveDays", "backfillDays", "targetDays", "progress")},
@@ -172,6 +172,8 @@ def main() -> int:
         state["currentSignalDate"] = target["asOf"]
         if scheduled_rebalance(benchmark, state["rebalanceAnchorDate"], target["asOf"]):
             state["pendingRebalance"] = latest_target
+    elif (state.get("pendingRebalance") or {}).get("signalDate") == target["asOf"]:
+        state["pendingRebalance"] = latest_target
 
     codes = set(state["marketCache"]) | set(state["holdings"]) | set(target["codes"])
     if state.get("currentTargets"):
