@@ -308,7 +308,7 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
         selected = sorted(select_with_buffer(eligible, top_n, previous_holdings.get(name, set())))
         targets[name] = {
             "asOf": signal_date, "codes": selected, "weights": capped_weights(selected, industries, max_weight),
-            "note": "上月末收盘信号目标及封顶后权重，由云端月度任务生成",
+            "note": "最新交易日收盘信号目标及封顶后权重，由云端每日任务生成",
         }
     return targets
 
@@ -321,14 +321,14 @@ def main() -> int:
     args = parser.parse_args()
     today = str(date.today())
     calendar, _ = benchmark_calendar()
-    previous_month_days = [day for day in calendar if day <= today and day[:7] < today[:7]]
-    if not previous_month_days:
-        raise RuntimeError("指数日历缺少上月末交易日")
-    signal_date = max(previous_month_days)
+    available_days = [day for day in calendar if day <= today]
+    if not available_days:
+        raise RuntimeError("指数日历缺少可用交易日")
+    signal_date = max(available_days)
     previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     previous_date = previous.get("latestSignalTargets", {}).get("UPGRADE_NOBJ_100K_N40", {}).get("asOf", "")
     if not args.force and not args.sample and previous_date >= signal_date:
-        print(f"[multifactor] 上月末信号 {previous_date} 已是最新，保留当前目标", flush=True)
+        print(f"[multifactor] 最新交易日信号 {previous_date} 已生成，保留当前目标", flush=True)
         return 0
     names = current_universe()
     all_names = dict(names)
@@ -363,6 +363,9 @@ def main() -> int:
     if not eligible_dates:
         raise RuntimeError("没有覆盖率达到 75% 的共同信号日，不替换目标")
     signal_date = max(eligible_dates)
+    if not args.force and not args.sample and previous_date >= signal_date:
+        print(f"[multifactor] 共同信号日 {signal_date} 未超过现有 {previous_date}，不回滚目标", flush=True)
+        return 0
     signal_coverage = date_counts[signal_date] / len(codes)
     if not args.sample and (coverage < 0.85 or signal_coverage < 0.75):
         raise RuntimeError(f"行情覆盖不足：成功 {coverage:.1%}，信号日 {signal_coverage:.1%}，不替换目标")
@@ -376,8 +379,8 @@ def main() -> int:
         previous_holdings["UPGRADE_NOBJ_100K_N40"] = set(shadow.get("holdings", {}))
     targets = build_targets(names, calendar, signal_date, listing, industries, bars_by_code, previous_holdings)
     payload = {
-        "version": "multifactor-cloud-targets-v1", "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；月频；排名缓冲25%；行业上限25%",
+        "version": "multifactor-cloud-targets-v2-daily", "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；日频；排名缓冲25%；行业上限25%",
         "coverage": {"universe": len(codes), "fetched": len(bars_by_code), "successRatio": coverage, "signalRatio": signal_coverage, "failures": failures[:100]},
         "names": names, "latestSignalTargets": targets,
     }

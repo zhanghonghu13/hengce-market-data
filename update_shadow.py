@@ -53,7 +53,7 @@ def load_names() -> dict[str, str]:
 def load_target() -> dict:
     payload = json.loads(STRATEGY_PATH.read_text(encoding="utf-8"))
     target = payload["latestSignalTargets"][TARGET_NAME]
-    if not target.get("weights") or target["asOf"] >= str(date.today()):
+    if not target.get("weights") or target["asOf"] > str(date.today()):
         raise RuntimeError("多因子信号缺失或日期无效，请先运行 npm run research:multifactor")
     return target
 
@@ -114,7 +114,7 @@ def public_view(state: dict, names: dict[str, str], warnings: list[str]) -> dict
         "dataAsOf": state["lastProcessedDate"], "deploymentDate": state["deploymentDate"],
         "strategy": {
             "name": "多因子改进版 · 10万影子盘", "initialCash": state["initialCash"],
-            "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；Top40；月频；排名缓冲25%",
+            "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；Top40；日频；排名缓冲25%",
             "execution": "T日收盘信号，T+1未复权开盘价，100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，成交量上限10%",
         },
         "validation": {key: summary[key] for key in ("liveDays", "backfillDays", "targetDays", "progress")},

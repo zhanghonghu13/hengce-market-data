@@ -31,7 +31,7 @@ jobs:
           python-version: "3.13"
       - name: Install data dependencies
         run: python -m pip install akshare==1.20.82 pandas numpy requests
-      - name: Refresh month-end multifactor targets when required
+      - name: Refresh daily multifactor targets
         run: python update_multifactor_targets.py
         env:
           MF_WORKERS: "6"
