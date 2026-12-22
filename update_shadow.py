@@ -131,7 +131,13 @@ def public_view(state: dict, names: dict[str, str], warnings: list[str]) -> dict
         },
         "validation": {key: summary[key] for key in ("liveDays", "backfillDays", "targetDays", "progress")},
         "metrics": summary, "holdings": holdings,
-        "targets": [{"code": code, "name": names.get(code, code), "weight": weight} for code, weight in target["weights"].items()],
+        "targets": [
+            {
+                "code": code, "name": names.get(code, code), "weight": weight,
+                "score": target.get("scores", {}).get(code), "rank": target.get("ranks", {}).get(code),
+            }
+            for code, weight in target["weights"].items()
+        ],
         "targetSignalDate": target["signalDate"],
         "riskOn": target.get("riskOn", True),
         "marketState": target.get("marketState"),
@@ -166,6 +172,7 @@ def main() -> int:
 
     latest_target = {
         "signalDate": target["asOf"], "weights": target["weights"],
+        "scores": target.get("scores", {}), "ranks": target.get("ranks", {}),
         "riskOn": target.get("riskOn", True), "marketState": target.get("marketState"),
     }
     state["latestTargets"] = latest_target

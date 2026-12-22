@@ -18,7 +18,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "multifactor-targets.json"
-VERSION = "multifactor-cloud-targets-v4-breadth20-n5"
+VERSION = "multifactor-cloud-targets-v6-scores"
 NAMES_PATH = ROOT / "universe-names.json"
 LISTING_PATH = ROOT / "listing-dates.json"
 INDUSTRY_PATH = ROOT / "industry-map.json"
@@ -304,7 +304,7 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
     if not market["riskOn"]:
         return {
             name: {
-                "asOf": signal_date, "codes": [], "weights": {}, "riskOn": False, "marketState": market,
+                "asOf": signal_date, "codes": [], "weights": {}, "scores": {}, "ranks": {}, "riskOn": False, "marketState": market,
                 "note": "市场宽度低于50%，本期目标为空仓；组合在下一调仓执行日转为现金",
             }
             for name in ("UPGRADE_NOBJ_1M_N50", "UPGRADE_NOBJ_100K_N40")
@@ -340,11 +340,15 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
     eligible.sort(key=lambda item: (-item[0], item[1]))
     if not eligible:
         raise RuntimeError(f"没有符合规则的目标股票：amount={int(np.isfinite(amount20).sum())}, amt={int(np.isfinite(amt_factor).sum())}, size={int(np.isfinite(size_factor).sum())}, score={int(np.isfinite(score).sum())}, listing={len(listing)}")
+    score_by_code = {code: value for value, code in eligible}
+    rank_by_code = {code: rank for rank, (_, code) in enumerate(eligible, 1)}
     targets = {}
     for name, top_n, max_weight in (("UPGRADE_NOBJ_1M_N50", 50, 0.04), ("UPGRADE_NOBJ_100K_N40", 40, 0.06)):
         selected = sorted(select_with_buffer(eligible, top_n, previous_holdings.get(name, set())))
         targets[name] = {
             "asOf": signal_date, "codes": selected, "weights": capped_weights(selected, industries, max_weight),
+            "scores": {code: round(score_by_code[code], 8) for code in selected},
+            "ranks": {code: rank_by_code[code] for code in selected},
             "riskOn": True, "marketState": market,
             "note": "每日收盘信号，市场宽度至少50%，MA20>MA60 且满足多因子排名；组合每5个交易日调仓",
         }
