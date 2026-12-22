@@ -55,6 +55,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "${paths[@]}"
           git commit -m "Update strategy and shadow snapshots"
+          git pull --rebase origin main
           git push
           for file in defense-strategy.json shadow-validation.json multifactor-targets.json manifest.json; do
             curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/${file}" || exit 1

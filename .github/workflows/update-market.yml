@@ -43,6 +43,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add market.json screener.json manifest.json archive
           git commit -m "Update A-share market snapshot"
+          git pull --rebase origin main
           git push
           curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/market.json"
           curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/screener.json"
