@@ -176,6 +176,8 @@ def main() -> int:
         state["pendingRebalance"] = latest_target
 
     codes = set(state["marketCache"]) | set(state["holdings"]) | set(target["codes"])
+    if state.get("pendingRebalance"):
+        codes |= set(state["pendingRebalance"]["weights"])
     if state.get("currentTargets"):
         codes |= set(state["currentTargets"]["weights"])
     start = min(target["asOf"], state["lastProcessedDate"])
