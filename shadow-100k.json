@@ -1,0 +1,1490 @@
+{
+ "version": "shadow-nobj-100k-v1",
+ "status": "active",
+ "initialCash": 100000.0,
+ "cash": 14665.0,
+ "deploymentDate": "2026-12-22",
+ "currentSignalDate": "2026-12-18",
+ "lastProcessedDate": "2026-12-22",
+ "benchmarkBaseClose": 3990.7,
+ "holdings": {
+  "000793": {
+   "shares": 1500,
+   "costTotal": 2390.0,
+   "lastPrice": 1.62
+  },
+  "002109": {
+   "shares": 1000,
+   "costTotal": 2335.0,
+   "lastPrice": 2.36
+  },
+  "002168": {
+   "shares": 1000,
+   "costTotal": 2485.0,
+   "lastPrice": 2.5
+  },
+  "002227": {
+   "shares": 500,
+   "costTotal": 2460.0,
+   "lastPrice": 5.15
+  },
+  "002592": {
+   "shares": 500,
+   "costTotal": 2500.0,
+   "lastPrice": 4.97
+  },
+  "002691": {
+   "shares": 700,
+   "costTotal": 2490.0,
+   "lastPrice": 3.65
+  },
+  "002694": {
+   "shares": 800,
+   "costTotal": 2309.0,
+   "lastPrice": 2.94
+  },
+  "002977": {
+   "shares": 100,
+   "costTotal": 1516.0,
+   "lastPrice": 15.49
+  },
+  "300076": {
+   "shares": 600,
+   "costTotal": 2321.0,
+   "lastPrice": 3.92
+  },
+  "300081": {
+   "shares": 1000,
+   "costTotal": 2295.0,
+   "lastPrice": 2.4
+  },
+  "300205": {
+   "shares": 600,
+   "costTotal": 2225.0,
+   "lastPrice": 3.76
+  },
+  "300301": {
+   "shares": 900,
+   "costTotal": 2480.0,
+   "lastPrice": 2.8
+  },
+  "300462": {
+   "shares": 200,
+   "costTotal": 1919.0,
+   "lastPrice": 9.74
+  },
+  "300555": {
+   "shares": 200,
+   "costTotal": 2097.0,
+   "lastPrice": 10.3
+  },
+  "300701": {
+   "shares": 300,
+   "costTotal": 2486.0,
+   "lastPrice": 8.31
+  },
+  "600053": {
+   "shares": 400,
+   "costTotal": 2405.0,
+   "lastPrice": 6.05
+  },
+  "600080": {
+   "shares": 700,
+   "costTotal": 2469.0,
+   "lastPrice": 3.61
+  },
+  "600084": {
+   "shares": 700,
+   "costTotal": 2462.0,
+   "lastPrice": 3.54
+  },
+  "600119": {
+   "shares": 600,
+   "costTotal": 2393.0,
+   "lastPrice": 4.05
+  },
+  "600289": {
+   "shares": 400,
+   "costTotal": 2025.0,
+   "lastPrice": 5.07
+  },
+  "600365": {
+   "shares": 800,
+   "costTotal": 2301.0,
+   "lastPrice": 2.79
+  },
+  "600543": {
+   "shares": 600,
+   "costTotal": 2321.0,
+   "lastPrice": 3.94
+  },
+  "600615": {
+   "shares": 300,
+   "costTotal": 2288.0,
+   "lastPrice": 7.67
+  },
+  "600965": {
+   "shares": 1300,
+   "costTotal": 2449.0,
+   "lastPrice": 1.9
+  },
+  "603189": {
+   "shares": 300,
+   "costTotal": 2465.0,
+   "lastPrice": 8.52
+  },
+  "603685": {
+   "shares": 100,
+   "costTotal": 2107.0,
+   "lastPrice": 21.54
+  },
+  "603789": {
+   "shares": 400,
+   "costTotal": 2125.0,
+   "lastPrice": 5.4
+  },
+  "603825": {
+   "shares": 300,
+   "costTotal": 1955.0,
+   "lastPrice": 6.87
+  },
+  "603869": {
+   "shares": 300,
+   "costTotal": 2396.0,
+   "lastPrice": 7.93
+  },
+  "605199": {
+   "shares": 400,
+   "costTotal": 2045.0,
+   "lastPrice": 5.11
+  },
+  "605336": {
+   "shares": 200,
+   "costTotal": 1881.0,
+   "lastPrice": 10.3
+  },
+  "688055": {
+   "shares": 800,
+   "costTotal": 2405.0,
+   "lastPrice": 3.03
+  },
+  "688093": {
+   "shares": 100,
+   "costTotal": 1669.0,
+   "lastPrice": 16.8
+  },
+  "688184": {
+   "shares": 200,
+   "costTotal": 1831.0,
+   "lastPrice": 9.13
+  },
+  "688189": {
+   "shares": 400,
+   "costTotal": 2229.0,
+   "lastPrice": 5.49
+  },
+  "688283": {
+   "shares": 100,
+   "costTotal": 2106.0,
+   "lastPrice": 21.0
+  },
+  "688391": {
+   "shares": 100,
+   "costTotal": 2367.0,
+   "lastPrice": 24.12
+  },
+  "688459": {
+   "shares": 300,
+   "costTotal": 2333.0,
+   "lastPrice": 7.85
+  }
+ },
+ "pendingRebalance": null,
+ "currentTargets": {
+  "signalDate": "2026-12-18",
+  "weights": {
+   "300555": 0.025,
+   "300462": 0.025,
+   "603869": 0.025,
+   "600084": 0.025,
+   "688184": 0.025,
+   "300081": 0.025,
+   "600289": 0.025,
+   "300076": 0.025,
+   "002227": 0.025,
+   "600543": 0.025,
+   "688055": 0.025,
+   "605199": 0.025,
+   "688391": 0.025,
+   "688459": 0.025,
+   "002977": 0.025,
+   "600365": 0.025,
+   "603825": 0.025,
+   "300205": 0.025,
+   "605336": 0.025,
+   "300701": 0.025,
+   "600053": 0.025,
+   "002592": 0.025,
+   "603685": 0.025,
+   "688093": 0.025,
+   "000793": 0.025,
+   "002691": 0.025,
+   "688189": 0.025,
+   "002109": 0.025,
+   "300784": 0.025,
+   "600119": 0.025,
+   "600615": 0.025,
+   "300301": 0.025,
+   "688283": 0.025,
+   "600080": 0.025,
+   "002168": 0.025,
+   "603189": 0.025,
+   "002694": 0.025,
+   "600965": 0.025,
+   "688080": 0.025,
+   "603789": 0.025
+  }
+ },
+ "marketCache": {
+  "000793": {
+   "date": "2026-12-22",
+   "open": 1.6,
+   "high": 1.64,
+   "low": 1.59,
+   "close": 1.62,
+   "volume": 11684400.0,
+   "previousClose": 1.6,
+   "volumeShares": 11684400.0
+  },
+  "002109": {
+   "date": "2026-12-21",
+   "open": 2.33,
+   "high": 2.38,
+   "low": 2.33,
+   "close": 2.36,
+   "volume": 2558300.0,
+   "previousClose": 2.33,
+   "volumeShares": 255830000.0
+  },
+  "002168": {
+   "date": "2026-12-21",
+   "open": 2.48,
+   "high": 2.54,
+   "low": 2.47,
+   "close": 2.5,
+   "volume": 3287400.0,
+   "previousClose": 2.47,
+   "volumeShares": 328740000.0
+  },
+  "002227": {
+   "date": "2026-12-22",
+   "open": 5.18,
+   "high": 5.32,
+   "low": 5.12,
+   "close": 5.15,
+   "volume": 1087400.0,
+   "previousClose": 5.18,
+   "volumeShares": 1087400.0
+  },
+  "002592": {
+   "date": "2026-12-21",
+   "open": 4.99,
+   "high": 5.0,
+   "low": 4.95,
+   "close": 4.97,
+   "volume": 2259100.0,
+   "previousClose": 5.01,
+   "volumeShares": 225910000.0
+  },
+  "002691": {
+   "date": "2026-12-22",
+   "open": 3.66,
+   "high": 3.72,
+   "low": 3.62,
+   "close": 3.65,
+   "volume": 1414000.0,
+   "previousClose": 3.68,
+   "volumeShares": 1414000.0
+  },
+  "002694": {
+   "date": "2026-12-22",
+   "open": 2.87,
+   "high": 2.95,
+   "low": 2.85,
+   "close": 2.94,
+   "volume": 1206300.0,
+   "previousClose": 2.89,
+   "volumeShares": 1206300.0
+  },
+  "002977": {
+   "date": "2026-12-22",
+   "open": 15.45,
+   "high": 16.15,
+   "low": 15.33,
+   "close": 15.49,
+   "volume": 798400.0,
+   "previousClose": 15.45,
+   "volumeShares": 798400.0
+  },
+  "300076": {
+   "date": "2026-12-22",
+   "open": 3.97,
+   "high": 3.98,
+   "low": 3.9,
+   "close": 3.92,
+   "volume": 2526600.0,
+   "previousClose": 3.96,
+   "volumeShares": 2526600.0
+  },
+  "300081": {
+   "date": "2026-12-22",
+   "open": 2.3,
+   "high": 2.48,
+   "low": 2.24,
+   "close": 2.4,
+   "volume": 9790400.0,
+   "previousClose": 2.3,
+   "volumeShares": 9790400.0
+  },
+  "300205": {
+   "date": "2026-12-21",
+   "open": 3.7,
+   "high": 3.85,
+   "low": 3.7,
+   "close": 3.76,
+   "volume": 1595800.0,
+   "previousClose": 3.77,
+   "volumeShares": 159580000.0
+  },
+  "300301": {
+   "date": "2026-12-21",
+   "open": 2.75,
+   "high": 2.84,
+   "low": 2.75,
+   "close": 2.8,
+   "volume": 4770300.0,
+   "previousClose": 2.81,
+   "volumeShares": 477030000.0
+  },
+  "300462": {
+   "date": "2026-12-22",
+   "open": 9.58,
+   "high": 9.86,
+   "low": 9.58,
+   "close": 9.74,
+   "volume": 525100.0,
+   "previousClose": 9.71,
+   "volumeShares": 525100.0
+  },
+  "300555": {
+   "date": "2026-12-21",
+   "open": 10.45,
+   "high": 10.45,
+   "low": 10.22,
+   "close": 10.3,
+   "volume": 391800.0,
+   "previousClose": 10.35,
+   "volumeShares": 39180000.0
+  },
+  "300701": {
+   "date": "2026-12-22",
+   "open": 8.47,
+   "high": 8.52,
+   "low": 8.28,
+   "close": 8.31,
+   "volume": 1773900.0,
+   "previousClose": 8.46,
+   "volumeShares": 1773900.0
+  },
+  "300784": {
+   "date": "2026-12-22",
+   "open": 36.61,
+   "high": 37.4,
+   "low": 36.19,
+   "close": 36.42,
+   "volume": 720600.0,
+   "previousClose": 36.86,
+   "volumeShares": 720600.0
+  },
+  "600053": {
+   "date": "2026-12-21",
+   "open": 6.0,
+   "high": 6.12,
+   "low": 5.9,
+   "close": 6.05,
+   "volume": 692300.0,
+   "previousClose": 6.02,
+   "volumeShares": 69230000.0
+  },
+  "600080": {
+   "date": "2026-12-21",
+   "open": 3.52,
+   "high": 3.62,
+   "low": 3.51,
+   "close": 3.61,
+   "volume": 1621400.0,
+   "previousClose": 3.54,
+   "volumeShares": 162140000.0
+  },
+  "600084": {
+   "date": "2026-12-21",
+   "open": 3.51,
+   "high": 3.54,
+   "low": 3.5,
+   "close": 3.54,
+   "volume": 1518600.0,
+   "previousClose": 3.5,
+   "volumeShares": 151860000.0
+  },
+  "600119": {
+   "date": "2026-12-21",
+   "open": 3.98,
+   "high": 4.07,
+   "low": 3.96,
+   "close": 4.05,
+   "volume": 1431800.0,
+   "previousClose": 4.01,
+   "volumeShares": 143180000.0
+  },
+  "600289": {
+   "date": "2026-12-21",
+   "open": 5.05,
+   "high": 5.11,
+   "low": 4.98,
+   "close": 5.07,
+   "volume": 1998400.0,
+   "previousClose": 5.06,
+   "volumeShares": 199840000.0
+  },
+  "600365": {
+   "date": "2026-12-21",
+   "open": 2.87,
+   "high": 2.88,
+   "low": 2.78,
+   "close": 2.79,
+   "volume": 4052400.0,
+   "previousClose": 2.88,
+   "volumeShares": 405240000.0
+  },
+  "600543": {
+   "date": "2026-12-21",
+   "open": 3.86,
+   "high": 3.94,
+   "low": 3.8,
+   "close": 3.94,
+   "volume": 1431500.0,
+   "previousClose": 3.87,
+   "volumeShares": 143150000.0
+  },
+  "600615": {
+   "date": "2026-12-22",
+   "open": 7.77,
+   "high": 7.94,
+   "low": 7.6,
+   "close": 7.67,
+   "volume": 2076600.0,
+   "previousClose": 7.8,
+   "volumeShares": 2076600.0
+  },
+  "600965": {
+   "date": "2026-12-21",
+   "open": 1.88,
+   "high": 1.91,
+   "low": 1.86,
+   "close": 1.9,
+   "volume": 1658000.0,
+   "previousClose": 1.89,
+   "volumeShares": 165800000.0
+  },
+  "603189": {
+   "date": "2026-12-21",
+   "open": 8.2,
+   "high": 8.53,
+   "low": 8.2,
+   "close": 8.52,
+   "volume": 1905800.0,
+   "previousClose": 8.23,
+   "volumeShares": 190580000.0
+  },
+  "603685": {
+   "date": "2026-12-21",
+   "open": 21.01,
+   "high": 21.58,
+   "low": 20.74,
+   "close": 21.54,
+   "volume": 1037400.0,
+   "previousClose": 20.86,
+   "volumeShares": 103740000.0
+  },
+  "603789": {
+   "date": "2026-12-22",
+   "open": 5.38,
+   "high": 5.62,
+   "low": 5.34,
+   "close": 5.4,
+   "volume": 1356800.0,
+   "previousClose": 5.41,
+   "volumeShares": 1356800.0
+  },
+  "603825": {
+   "date": "2026-12-22",
+   "open": 6.81,
+   "high": 6.93,
+   "low": 6.73,
+   "close": 6.87,
+   "volume": 5498500.0,
+   "previousClose": 6.81,
+   "volumeShares": 5498500.0
+  },
+  "603869": {
+   "date": "2026-12-22",
+   "open": 7.98,
+   "high": 8.01,
+   "low": 7.88,
+   "close": 7.93,
+   "volume": 576300.0,
+   "previousClose": 7.98,
+   "volumeShares": 576300.0
+  },
+  "605199": {
+   "date": "2026-12-21",
+   "open": 5.1,
+   "high": 5.14,
+   "low": 5.08,
+   "close": 5.11,
+   "volume": 596200.0,
+   "previousClose": 5.16,
+   "volumeShares": 59620000.0
+  },
+  "605336": {
+   "date": "2026-12-21",
+   "open": 9.38,
+   "high": 10.37,
+   "low": 9.3,
+   "close": 10.3,
+   "volume": 2799300.0,
+   "previousClose": 9.43,
+   "volumeShares": 279930000.0
+  },
+  "688055": {
+   "date": "2026-12-22",
+   "open": 3.09,
+   "high": 3.13,
+   "low": 3.01,
+   "close": 3.03,
+   "volume": 7905603.0,
+   "previousClose": 3.11,
+   "volumeShares": 7905603.0
+  },
+  "688080": {
+   "date": "2026-12-22",
+   "open": 31.2,
+   "high": 31.25,
+   "low": 30.34,
+   "close": 30.43,
+   "volume": 610567.0,
+   "previousClose": 31.16,
+   "volumeShares": 610567.0
+  },
+  "688093": {
+   "date": "2026-12-22",
+   "open": 16.92,
+   "high": 17.27,
+   "low": 16.7,
+   "close": 16.8,
+   "volume": 1143337.0,
+   "previousClose": 16.98,
+   "volumeShares": 1143337.0
+  },
+  "688184": {
+   "date": "2026-12-21",
+   "open": 9.13,
+   "high": 9.18,
+   "low": 9.05,
+   "close": 9.13,
+   "volume": 366306.0,
+   "previousClose": 9.06,
+   "volumeShares": 366306.0
+  },
+  "688189": {
+   "date": "2026-12-22",
+   "open": 5.55,
+   "high": 5.6,
+   "low": 5.47,
+   "close": 5.49,
+   "volume": 851853.0,
+   "previousClose": 5.56,
+   "volumeShares": 851853.0
+  },
+  "688283": {
+   "date": "2026-12-22",
+   "open": 21.71,
+   "high": 21.78,
+   "low": 20.92,
+   "close": 21.0,
+   "volume": 978169.0,
+   "previousClose": 21.61,
+   "volumeShares": 978169.0
+  },
+  "688391": {
+   "date": "2026-12-22",
+   "open": 24.31,
+   "high": 24.5,
+   "low": 24.0,
+   "close": 24.12,
+   "volume": 882485.0,
+   "previousClose": 24.41,
+   "volumeShares": 882485.0
+  },
+  "688459": {
+   "date": "2026-12-22",
+   "open": 7.78,
+   "high": 7.92,
+   "low": 7.76,
+   "close": 7.85,
+   "volume": 1056579.0,
+   "previousClose": 7.77,
+   "volumeShares": 1056579.0
+  }
+ },
+ "trades": [
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "000793",
+   "side": "BUY",
+   "quantity": 1500,
+   "price": 1.59,
+   "amount": 2385.0,
+   "fee": 5.0,
+   "cashAfter": 97610.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002109",
+   "side": "BUY",
+   "quantity": 1000,
+   "price": 2.33,
+   "amount": 2330.0,
+   "fee": 5.0,
+   "cashAfter": 95275.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002168",
+   "side": "BUY",
+   "quantity": 1000,
+   "price": 2.48,
+   "amount": 2480.0,
+   "fee": 5.0,
+   "cashAfter": 92790.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002227",
+   "side": "BUY",
+   "quantity": 500,
+   "price": 4.91,
+   "amount": 2455.0,
+   "fee": 5.0,
+   "cashAfter": 90330.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002592",
+   "side": "BUY",
+   "quantity": 500,
+   "price": 4.99,
+   "amount": 2495.0,
+   "fee": 5.0,
+   "cashAfter": 87830.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002691",
+   "side": "BUY",
+   "quantity": 700,
+   "price": 3.55,
+   "amount": 2485.0,
+   "fee": 5.0,
+   "cashAfter": 85340.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002694",
+   "side": "BUY",
+   "quantity": 800,
+   "price": 2.88,
+   "amount": 2304.0,
+   "fee": 5.0,
+   "cashAfter": 83031.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002977",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 15.11,
+   "amount": 1511.0,
+   "fee": 5.0,
+   "cashAfter": 81515.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300076",
+   "side": "BUY",
+   "quantity": 600,
+   "price": 3.86,
+   "amount": 2316.0,
+   "fee": 5.0,
+   "cashAfter": 79194.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300081",
+   "side": "BUY",
+   "quantity": 1000,
+   "price": 2.29,
+   "amount": 2290.0,
+   "fee": 5.0,
+   "cashAfter": 76899.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300205",
+   "side": "BUY",
+   "quantity": 600,
+   "price": 3.7,
+   "amount": 2220.0,
+   "fee": 5.0,
+   "cashAfter": 74674.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300301",
+   "side": "BUY",
+   "quantity": 900,
+   "price": 2.75,
+   "amount": 2475.0,
+   "fee": 5.0,
+   "cashAfter": 72194.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300462",
+   "side": "BUY",
+   "quantity": 200,
+   "price": 9.57,
+   "amount": 1914.0,
+   "fee": 5.0,
+   "cashAfter": 70275.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300555",
+   "side": "BUY",
+   "quantity": 200,
+   "price": 10.46,
+   "amount": 2092.0,
+   "fee": 5.0,
+   "cashAfter": 68178.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300701",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 8.27,
+   "amount": 2481.0,
+   "fee": 5.0,
+   "cashAfter": 65692.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600053",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 6.0,
+   "amount": 2400.0,
+   "fee": 5.0,
+   "cashAfter": 63287.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600080",
+   "side": "BUY",
+   "quantity": 700,
+   "price": 3.52,
+   "amount": 2464.0,
+   "fee": 5.0,
+   "cashAfter": 60818.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600084",
+   "side": "BUY",
+   "quantity": 700,
+   "price": 3.51,
+   "amount": 2457.0,
+   "fee": 5.0,
+   "cashAfter": 58356.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600119",
+   "side": "BUY",
+   "quantity": 600,
+   "price": 3.98,
+   "amount": 2388.0,
+   "fee": 5.0,
+   "cashAfter": 55963.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600289",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 5.05,
+   "amount": 2020.0,
+   "fee": 5.0,
+   "cashAfter": 53938.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600365",
+   "side": "BUY",
+   "quantity": 800,
+   "price": 2.87,
+   "amount": 2296.0,
+   "fee": 5.0,
+   "cashAfter": 51637.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600543",
+   "side": "BUY",
+   "quantity": 600,
+   "price": 3.86,
+   "amount": 2316.0,
+   "fee": 5.0,
+   "cashAfter": 49316.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600615",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 7.61,
+   "amount": 2283.0,
+   "fee": 5.0,
+   "cashAfter": 47028.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600965",
+   "side": "BUY",
+   "quantity": 1300,
+   "price": 1.88,
+   "amount": 2444.0,
+   "fee": 5.0,
+   "cashAfter": 44579.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603189",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 8.2,
+   "amount": 2460.0,
+   "fee": 5.0,
+   "cashAfter": 42114.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603685",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 21.02,
+   "amount": 2102.0,
+   "fee": 5.0,
+   "cashAfter": 40007.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603789",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 5.3,
+   "amount": 2120.0,
+   "fee": 5.0,
+   "cashAfter": 37882.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603825",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 6.5,
+   "amount": 1950.0,
+   "fee": 5.0,
+   "cashAfter": 35927.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603869",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 7.97,
+   "amount": 2391.0,
+   "fee": 5.0,
+   "cashAfter": 33531.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "605199",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 5.1,
+   "amount": 2040.0,
+   "fee": 5.0,
+   "cashAfter": 31486.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "605336",
+   "side": "BUY",
+   "quantity": 200,
+   "price": 9.38,
+   "amount": 1876.0,
+   "fee": 5.0,
+   "cashAfter": 29605.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688055",
+   "side": "BUY",
+   "quantity": 800,
+   "price": 3.0,
+   "amount": 2400.0,
+   "fee": 5.0,
+   "cashAfter": 27200.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688093",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 16.64,
+   "amount": 1664.0,
+   "fee": 5.0,
+   "cashAfter": 25531.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688184",
+   "side": "BUY",
+   "quantity": 200,
+   "price": 9.13,
+   "amount": 1826.0,
+   "fee": 5.0,
+   "cashAfter": 23700.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688189",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 5.56,
+   "amount": 2224.0,
+   "fee": 5.0,
+   "cashAfter": 21471.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688283",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 21.01,
+   "amount": 2101.0,
+   "fee": 5.0,
+   "cashAfter": 19365.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688391",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 23.62,
+   "amount": 2362.0,
+   "fee": 5.0,
+   "cashAfter": 16998.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688459",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 7.76,
+   "amount": 2328.0,
+   "fee": 5.0,
+   "cashAfter": 14665.0,
+   "realizedPnl": null,
+   "backfill": true
+  }
+ ],
+ "orders": [
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "000793",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1500
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002109",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1000
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002168",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1000
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002227",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 500
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002592",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 500
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002691",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 700
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002694",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 800
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002977",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300076",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 600
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300081",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1000
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300205",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 600
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300301",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 900
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300462",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 200
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300555",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 200
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300701",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600053",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600080",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 700
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600084",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 700
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600119",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 600
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600289",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600365",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 800
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600543",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 600
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600615",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600965",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603189",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603685",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603789",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603825",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603869",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "605199",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "605336",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 200
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688055",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 800
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688093",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688184",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 200
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688189",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688283",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688391",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688459",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-12-18",
+   "equity": 100000.0,
+   "cash": 100000.0,
+   "holdingsValue": 0.0,
+   "nav": 1.0,
+   "benchmarkNav": 1.0,
+   "nHoldings": 0,
+   "fees": 0.0,
+   "backfill": true,
+   "base": true
+  },
+  {
+   "date": "2026-12-21",
+   "equity": 101298.0,
+   "cash": 14665.0,
+   "holdingsValue": 86633.0,
+   "nav": 1.01298,
+   "benchmarkNav": 0.99918811,
+   "nHoldings": 38,
+   "fees": 190.0,
+   "backfill": true,
+   "base": false
+  },
+  {
+   "date": "2026-12-22",
+   "equity": 101157.0,
+   "cash": 14665.0,
+   "holdingsValue": 86492.0,
+   "nav": 1.01157,
+   "benchmarkNav": 0.9914426,
+   "nHoldings": 38,
+   "fees": 0.0,
+   "backfill": true,
+   "base": false
+  }
+ ]
+}

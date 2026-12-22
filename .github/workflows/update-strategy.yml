@@ -1,0 +1,61 @@
+name: Update strategy and shadow snapshots
+
+on:
+  schedule:
+    - cron: "50 8 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - update_multifactor_targets.py
+      - build_defense_strategy.py
+      - update_shadow.py
+      - shadow.py
+      - .github/workflows/update-strategy.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-writes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install data dependencies
+        run: python -m pip install akshare==1.20.82 pandas numpy requests
+      - name: Refresh month-end multifactor targets when required
+        run: python update_multifactor_targets.py
+        env:
+          MF_WORKERS: "6"
+          PYTHONIOENCODING: utf-8
+      - name: Refresh defense strategy
+        run: python build_defense_strategy.py --refresh
+        env:
+          PYTHONIOENCODING: utf-8
+      - name: Execute and mark paper account
+        run: python update_shadow.py
+        env:
+          PYTHONIOENCODING: utf-8
+      - name: Commit strategy snapshots and paper account state
+        run: |
+          paths=(multifactor-targets.json universe-names.json listing-dates.json industry-map.json benchmark-calendar.json defense-strategy.json etf510300.csv shadow-100k.json shadow-validation.json)
+          if [[ -z "$(git status --porcelain -- "${paths[@]}")" ]]; then
+            echo "No strategy changes; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "${paths[@]}"
+          git commit -m "Update strategy and shadow snapshots"
+          git push
+          for file in defense-strategy.json shadow-validation.json multifactor-targets.json manifest.json; do
+            curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/${file}" || exit 1
+          done

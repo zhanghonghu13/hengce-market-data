@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: market-snapshot
+  group: market-data-writes
   cancel-in-progress: false
 
 jobs:

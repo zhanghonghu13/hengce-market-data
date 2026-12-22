@@ -1,0 +1,1555 @@
+{
+ "version": "shadow-nobj-100k-v1",
+ "status": "active",
+ "generatedAt": "2026-12-22T08:50:22.358115+00:00",
+ "dataAsOf": "2026-12-22",
+ "deploymentDate": "2026-12-22",
+ "strategy": {
+  "name": "多因子改进版 · 10万影子盘",
+  "initialCash": 100000.0,
+  "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；Top40；月频；排名缓冲25%",
+  "execution": "T日收盘信号，T+1未复权开盘价，100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，成交量上限10%"
+ },
+ "validation": {
+  "liveDays": 0,
+  "backfillDays": 2,
+  "targetDays": 120,
+  "progress": 0.0
+ },
+ "metrics": {
+  "totalReturn": 0.01157000000000008,
+  "benchmarkReturn": -0.008557400000000048,
+  "excessReturn": 0.02012740000000013,
+  "maxDrawdown": 0.0013919327133802284,
+  "equity": 101157.0,
+  "cash": 14665.0,
+  "holdingsValue": 86492.0,
+  "totalFees": 190.0,
+  "tradeCount": 38,
+  "liveDays": 0,
+  "backfillDays": 2,
+  "targetDays": 120,
+  "progress": 0.0
+ },
+ "holdings": [
+  {
+   "code": "000793",
+   "name": "ST华闻",
+   "shares": 1500,
+   "lastPrice": 1.62,
+   "marketValue": 2430.0,
+   "costTotal": 2390.0,
+   "unrealizedPnl": 40.0,
+   "weight": 0.02402206471129037
+  },
+  {
+   "code": "002109",
+   "name": "ST兴化",
+   "shares": 1000,
+   "lastPrice": 2.36,
+   "marketValue": 2360.0,
+   "costTotal": 2335.0,
+   "unrealizedPnl": 25.0,
+   "weight": 0.0233300710776318
+  },
+  {
+   "code": "002168",
+   "name": "ST惠程",
+   "shares": 1000,
+   "lastPrice": 2.5,
+   "marketValue": 2500.0,
+   "costTotal": 2485.0,
+   "unrealizedPnl": 15.0,
+   "weight": 0.02471405834494894
+  },
+  {
+   "code": "002227",
+   "name": "*ST特迅",
+   "shares": 500,
+   "lastPrice": 5.15,
+   "marketValue": 2575.0,
+   "costTotal": 2460.0,
+   "unrealizedPnl": 115.0,
+   "weight": 0.025455480095297408
+  },
+  {
+   "code": "002592",
+   "name": "ST八菱",
+   "shares": 500,
+   "lastPrice": 4.97,
+   "marketValue": 2485.0,
+   "costTotal": 2500.0,
+   "unrealizedPnl": -15.0,
+   "weight": 0.024565773994879248
+  },
+  {
+   "code": "002691",
+   "name": "*ST冀凯",
+   "shares": 700,
+   "lastPrice": 3.65,
+   "marketValue": 2555.0,
+   "costTotal": 2490.0,
+   "unrealizedPnl": 65.0,
+   "weight": 0.025257767628537816
+  },
+  {
+   "code": "002694",
+   "name": "*ST顾地",
+   "shares": 800,
+   "lastPrice": 2.94,
+   "marketValue": 2352.0,
+   "costTotal": 2309.0,
+   "unrealizedPnl": 43.0,
+   "weight": 0.023250986090927964
+  },
+  {
+   "code": "002977",
+   "name": "*ST天箭",
+   "shares": 100,
+   "lastPrice": 15.49,
+   "marketValue": 1549.0,
+   "costTotal": 1516.0,
+   "unrealizedPnl": 33.0,
+   "weight": 0.015312830550530364
+  },
+  {
+   "code": "300076",
+   "name": "*ST宁视",
+   "shares": 600,
+   "lastPrice": 3.92,
+   "marketValue": 2352.0,
+   "costTotal": 2321.0,
+   "unrealizedPnl": 31.0,
+   "weight": 0.023250986090927964
+  },
+  {
+   "code": "300081",
+   "name": "ST恒信",
+   "shares": 1000,
+   "lastPrice": 2.4,
+   "marketValue": 2400.0,
+   "costTotal": 2295.0,
+   "unrealizedPnl": 105.0,
+   "weight": 0.02372549601115098
+  },
+  {
+   "code": "300205",
+   "name": "*ST天喻",
+   "shares": 600,
+   "lastPrice": 3.76,
+   "marketValue": 2256.0,
+   "costTotal": 2225.0,
+   "unrealizedPnl": 31.0,
+   "weight": 0.022301966250481923
+  },
+  {
+   "code": "300301",
+   "name": "ST长方",
+   "shares": 900,
+   "lastPrice": 2.8,
+   "marketValue": 2520.0,
+   "costTotal": 2480.0,
+   "unrealizedPnl": 40.0,
+   "weight": 0.024911770811708533
+  },
+  {
+   "code": "300462",
+   "name": "ST华铭",
+   "shares": 200,
+   "lastPrice": 9.74,
+   "marketValue": 1948.0,
+   "costTotal": 1919.0,
+   "unrealizedPnl": 29.0,
+   "weight": 0.019257194262384213
+  },
+  {
+   "code": "300555",
+   "name": "ST路通",
+   "shares": 200,
+   "lastPrice": 10.3,
+   "marketValue": 2060.0,
+   "costTotal": 2097.0,
+   "unrealizedPnl": -37.0,
+   "weight": 0.02036438407623793
+  },
+  {
+   "code": "300701",
+   "name": "森霸传感",
+   "shares": 300,
+   "lastPrice": 8.31,
+   "marketValue": 2493.0,
+   "costTotal": 2486.0,
+   "unrealizedPnl": 7.0,
+   "weight": 0.024644858981583084
+  },
+  {
+   "code": "600053",
+   "name": "*ST九鼎",
+   "shares": 400,
+   "lastPrice": 6.05,
+   "marketValue": 2420.0,
+   "costTotal": 2405.0,
+   "unrealizedPnl": 15.0,
+   "weight": 0.023923208477910574
+  },
+  {
+   "code": "600080",
+   "name": "ST金花",
+   "shares": 700,
+   "lastPrice": 3.61,
+   "marketValue": 2527.0,
+   "costTotal": 2469.0,
+   "unrealizedPnl": 58.0,
+   "weight": 0.02498097017507439
+  },
+  {
+   "code": "600084",
+   "name": "*ST尼雅",
+   "shares": 700,
+   "lastPrice": 3.54,
+   "marketValue": 2478.0,
+   "costTotal": 2462.0,
+   "unrealizedPnl": 16.0,
+   "weight": 0.02449657463151339
+  },
+  {
+   "code": "600119",
+   "name": "*ST长投",
+   "shares": 600,
+   "lastPrice": 4.05,
+   "marketValue": 2430.0,
+   "costTotal": 2393.0,
+   "unrealizedPnl": 37.0,
+   "weight": 0.02402206471129037
+  },
+  {
+   "code": "600289",
+   "name": "ST信通",
+   "shares": 400,
+   "lastPrice": 5.07,
+   "marketValue": 2028.0,
+   "costTotal": 2025.0,
+   "unrealizedPnl": 3.0,
+   "weight": 0.02004804412942258
+  },
+  {
+   "code": "600365",
+   "name": "ST通葡",
+   "shares": 800,
+   "lastPrice": 2.79,
+   "marketValue": 2232.0,
+   "costTotal": 2301.0,
+   "unrealizedPnl": -69.0,
+   "weight": 0.022064711290370416
+  },
+  {
+   "code": "600543",
+   "name": "*ST莫高",
+   "shares": 600,
+   "lastPrice": 3.94,
+   "marketValue": 2364.0,
+   "costTotal": 2321.0,
+   "unrealizedPnl": 43.0,
+   "weight": 0.02336961357098372
+  },
+  {
+   "code": "600615",
+   "name": "鑫源智造",
+   "shares": 300,
+   "lastPrice": 7.67,
+   "marketValue": 2301.0,
+   "costTotal": 2288.0,
+   "unrealizedPnl": 13.0,
+   "weight": 0.022746819300691005
+  },
+  {
+   "code": "600965",
+   "name": "*ST福成",
+   "shares": 1300,
+   "lastPrice": 1.9,
+   "marketValue": 2470.0,
+   "costTotal": 2449.0,
+   "unrealizedPnl": 21.0,
+   "weight": 0.024417489644809554
+  },
+  {
+   "code": "603189",
+   "name": "*ST网达",
+   "shares": 300,
+   "lastPrice": 8.52,
+   "marketValue": 2556.0,
+   "costTotal": 2465.0,
+   "unrealizedPnl": 91.0,
+   "weight": 0.025267653251875796
+  },
+  {
+   "code": "603685",
+   "name": "晨丰科技",
+   "shares": 100,
+   "lastPrice": 21.54,
+   "marketValue": 2154.0,
+   "costTotal": 2107.0,
+   "unrealizedPnl": 47.0,
+   "weight": 0.021293632670008007
+  },
+  {
+   "code": "603789",
+   "name": "ST星农",
+   "shares": 400,
+   "lastPrice": 5.4,
+   "marketValue": 2160.0,
+   "costTotal": 2125.0,
+   "unrealizedPnl": 35.0,
+   "weight": 0.021352946410035885
+  },
+  {
+   "code": "603825",
+   "name": "ST华扬",
+   "shares": 300,
+   "lastPrice": 6.87,
+   "marketValue": 2061.0,
+   "costTotal": 1955.0,
+   "unrealizedPnl": 106.0,
+   "weight": 0.020374269699575908
+  },
+  {
+   "code": "603869",
+   "name": "ST智知",
+   "shares": 300,
+   "lastPrice": 7.93,
+   "marketValue": 2379.0,
+   "costTotal": 2396.0,
+   "unrealizedPnl": -17.0,
+   "weight": 0.023517897921053414
+  },
+  {
+   "code": "605199",
+   "name": "ST葫芦娃",
+   "shares": 400,
+   "lastPrice": 5.11,
+   "marketValue": 2044.0,
+   "costTotal": 2045.0,
+   "unrealizedPnl": -1.0,
+   "weight": 0.020206214102830255
+  },
+  {
+   "code": "605336",
+   "name": "*ST帅电",
+   "shares": 200,
+   "lastPrice": 10.3,
+   "marketValue": 2060.0,
+   "costTotal": 1881.0,
+   "unrealizedPnl": 179.0,
+   "weight": 0.02036438407623793
+  },
+  {
+   "code": "688055",
+   "name": "龙腾光电",
+   "shares": 800,
+   "lastPrice": 3.03,
+   "marketValue": 2424.0,
+   "costTotal": 2405.0,
+   "unrealizedPnl": 19.0,
+   "weight": 0.023962750971262492
+  },
+  {
+   "code": "688093",
+   "name": "世华科技",
+   "shares": 100,
+   "lastPrice": 16.8,
+   "marketValue": 1680.0,
+   "costTotal": 1669.0,
+   "unrealizedPnl": 11.0,
+   "weight": 0.016607847207805688
+  },
+  {
+   "code": "688184",
+   "name": "ST帕瓦",
+   "shares": 200,
+   "lastPrice": 9.13,
+   "marketValue": 1826.0,
+   "costTotal": 1831.0,
+   "unrealizedPnl": -5.0,
+   "weight": 0.018051148215150706
+  },
+  {
+   "code": "688189",
+   "name": "ST南新",
+   "shares": 400,
+   "lastPrice": 5.49,
+   "marketValue": 2196.0,
+   "costTotal": 2229.0,
+   "unrealizedPnl": -33.0,
+   "weight": 0.02170882885020315
+  },
+  {
+   "code": "688283",
+   "name": "坤恒顺维",
+   "shares": 100,
+   "lastPrice": 21.0,
+   "marketValue": 2100.0,
+   "costTotal": 2106.0,
+   "unrealizedPnl": -6.0,
+   "weight": 0.02075980900975711
+  },
+  {
+   "code": "688391",
+   "name": "钜泉科技",
+   "shares": 100,
+   "lastPrice": 24.12,
+   "marketValue": 2412.0,
+   "costTotal": 2367.0,
+   "unrealizedPnl": 45.0,
+   "weight": 0.023844123491206737
+  },
+  {
+   "code": "688459",
+   "name": "哈铁科技",
+   "shares": 300,
+   "lastPrice": 7.85,
+   "marketValue": 2355.0,
+   "costTotal": 2333.0,
+   "unrealizedPnl": 22.0,
+   "weight": 0.023280642960941903
+  }
+ ],
+ "targets": [
+  {
+   "code": "300555",
+   "name": "ST路通",
+   "weight": 0.025
+  },
+  {
+   "code": "300462",
+   "name": "ST华铭",
+   "weight": 0.025
+  },
+  {
+   "code": "603869",
+   "name": "ST智知",
+   "weight": 0.025
+  },
+  {
+   "code": "600084",
+   "name": "*ST尼雅",
+   "weight": 0.025
+  },
+  {
+   "code": "688184",
+   "name": "ST帕瓦",
+   "weight": 0.025
+  },
+  {
+   "code": "300081",
+   "name": "ST恒信",
+   "weight": 0.025
+  },
+  {
+   "code": "600289",
+   "name": "ST信通",
+   "weight": 0.025
+  },
+  {
+   "code": "300076",
+   "name": "*ST宁视",
+   "weight": 0.025
+  },
+  {
+   "code": "002227",
+   "name": "*ST特迅",
+   "weight": 0.025
+  },
+  {
+   "code": "600543",
+   "name": "*ST莫高",
+   "weight": 0.025
+  },
+  {
+   "code": "688055",
+   "name": "龙腾光电",
+   "weight": 0.025
+  },
+  {
+   "code": "605199",
+   "name": "ST葫芦娃",
+   "weight": 0.025
+  },
+  {
+   "code": "688391",
+   "name": "钜泉科技",
+   "weight": 0.025
+  },
+  {
+   "code": "688459",
+   "name": "哈铁科技",
+   "weight": 0.025
+  },
+  {
+   "code": "002977",
+   "name": "*ST天箭",
+   "weight": 0.025
+  },
+  {
+   "code": "600365",
+   "name": "ST通葡",
+   "weight": 0.025
+  },
+  {
+   "code": "603825",
+   "name": "ST华扬",
+   "weight": 0.025
+  },
+  {
+   "code": "300205",
+   "name": "*ST天喻",
+   "weight": 0.025
+  },
+  {
+   "code": "605336",
+   "name": "*ST帅电",
+   "weight": 0.025
+  },
+  {
+   "code": "300701",
+   "name": "森霸传感",
+   "weight": 0.025
+  },
+  {
+   "code": "600053",
+   "name": "*ST九鼎",
+   "weight": 0.025
+  },
+  {
+   "code": "002592",
+   "name": "ST八菱",
+   "weight": 0.025
+  },
+  {
+   "code": "603685",
+   "name": "晨丰科技",
+   "weight": 0.025
+  },
+  {
+   "code": "688093",
+   "name": "世华科技",
+   "weight": 0.025
+  },
+  {
+   "code": "000793",
+   "name": "ST华闻",
+   "weight": 0.025
+  },
+  {
+   "code": "002691",
+   "name": "*ST冀凯",
+   "weight": 0.025
+  },
+  {
+   "code": "688189",
+   "name": "ST南新",
+   "weight": 0.025
+  },
+  {
+   "code": "002109",
+   "name": "ST兴化",
+   "weight": 0.025
+  },
+  {
+   "code": "300784",
+   "name": "利安科技",
+   "weight": 0.025
+  },
+  {
+   "code": "600119",
+   "name": "*ST长投",
+   "weight": 0.025
+  },
+  {
+   "code": "600615",
+   "name": "鑫源智造",
+   "weight": 0.025
+  },
+  {
+   "code": "300301",
+   "name": "ST长方",
+   "weight": 0.025
+  },
+  {
+   "code": "688283",
+   "name": "坤恒顺维",
+   "weight": 0.025
+  },
+  {
+   "code": "600080",
+   "name": "ST金花",
+   "weight": 0.025
+  },
+  {
+   "code": "002168",
+   "name": "ST惠程",
+   "weight": 0.025
+  },
+  {
+   "code": "603189",
+   "name": "*ST网达",
+   "weight": 0.025
+  },
+  {
+   "code": "002694",
+   "name": "*ST顾地",
+   "weight": 0.025
+  },
+  {
+   "code": "600965",
+   "name": "*ST福成",
+   "weight": 0.025
+  },
+  {
+   "code": "688080",
+   "name": "映翰通",
+   "weight": 0.025
+  },
+  {
+   "code": "603789",
+   "name": "ST星农",
+   "weight": 0.025
+  }
+ ],
+ "targetSignalDate": "2026-12-18",
+ "pendingRebalance": false,
+ "trades": [
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688459",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 7.76,
+   "amount": 2328.0,
+   "fee": 5.0,
+   "cashAfter": 14665.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688391",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 23.62,
+   "amount": 2362.0,
+   "fee": 5.0,
+   "cashAfter": 16998.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688283",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 21.01,
+   "amount": 2101.0,
+   "fee": 5.0,
+   "cashAfter": 19365.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688189",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 5.56,
+   "amount": 2224.0,
+   "fee": 5.0,
+   "cashAfter": 21471.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688184",
+   "side": "BUY",
+   "quantity": 200,
+   "price": 9.13,
+   "amount": 1826.0,
+   "fee": 5.0,
+   "cashAfter": 23700.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688093",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 16.64,
+   "amount": 1664.0,
+   "fee": 5.0,
+   "cashAfter": 25531.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688055",
+   "side": "BUY",
+   "quantity": 800,
+   "price": 3.0,
+   "amount": 2400.0,
+   "fee": 5.0,
+   "cashAfter": 27200.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "605336",
+   "side": "BUY",
+   "quantity": 200,
+   "price": 9.38,
+   "amount": 1876.0,
+   "fee": 5.0,
+   "cashAfter": 29605.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "605199",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 5.1,
+   "amount": 2040.0,
+   "fee": 5.0,
+   "cashAfter": 31486.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603869",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 7.97,
+   "amount": 2391.0,
+   "fee": 5.0,
+   "cashAfter": 33531.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603825",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 6.5,
+   "amount": 1950.0,
+   "fee": 5.0,
+   "cashAfter": 35927.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603789",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 5.3,
+   "amount": 2120.0,
+   "fee": 5.0,
+   "cashAfter": 37882.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603685",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 21.02,
+   "amount": 2102.0,
+   "fee": 5.0,
+   "cashAfter": 40007.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603189",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 8.2,
+   "amount": 2460.0,
+   "fee": 5.0,
+   "cashAfter": 42114.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600965",
+   "side": "BUY",
+   "quantity": 1300,
+   "price": 1.88,
+   "amount": 2444.0,
+   "fee": 5.0,
+   "cashAfter": 44579.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600615",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 7.61,
+   "amount": 2283.0,
+   "fee": 5.0,
+   "cashAfter": 47028.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600543",
+   "side": "BUY",
+   "quantity": 600,
+   "price": 3.86,
+   "amount": 2316.0,
+   "fee": 5.0,
+   "cashAfter": 49316.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600365",
+   "side": "BUY",
+   "quantity": 800,
+   "price": 2.87,
+   "amount": 2296.0,
+   "fee": 5.0,
+   "cashAfter": 51637.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600289",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 5.05,
+   "amount": 2020.0,
+   "fee": 5.0,
+   "cashAfter": 53938.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600119",
+   "side": "BUY",
+   "quantity": 600,
+   "price": 3.98,
+   "amount": 2388.0,
+   "fee": 5.0,
+   "cashAfter": 55963.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600084",
+   "side": "BUY",
+   "quantity": 700,
+   "price": 3.51,
+   "amount": 2457.0,
+   "fee": 5.0,
+   "cashAfter": 58356.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600080",
+   "side": "BUY",
+   "quantity": 700,
+   "price": 3.52,
+   "amount": 2464.0,
+   "fee": 5.0,
+   "cashAfter": 60818.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600053",
+   "side": "BUY",
+   "quantity": 400,
+   "price": 6.0,
+   "amount": 2400.0,
+   "fee": 5.0,
+   "cashAfter": 63287.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300701",
+   "side": "BUY",
+   "quantity": 300,
+   "price": 8.27,
+   "amount": 2481.0,
+   "fee": 5.0,
+   "cashAfter": 65692.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300555",
+   "side": "BUY",
+   "quantity": 200,
+   "price": 10.46,
+   "amount": 2092.0,
+   "fee": 5.0,
+   "cashAfter": 68178.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300462",
+   "side": "BUY",
+   "quantity": 200,
+   "price": 9.57,
+   "amount": 1914.0,
+   "fee": 5.0,
+   "cashAfter": 70275.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300301",
+   "side": "BUY",
+   "quantity": 900,
+   "price": 2.75,
+   "amount": 2475.0,
+   "fee": 5.0,
+   "cashAfter": 72194.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300205",
+   "side": "BUY",
+   "quantity": 600,
+   "price": 3.7,
+   "amount": 2220.0,
+   "fee": 5.0,
+   "cashAfter": 74674.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300081",
+   "side": "BUY",
+   "quantity": 1000,
+   "price": 2.29,
+   "amount": 2290.0,
+   "fee": 5.0,
+   "cashAfter": 76899.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300076",
+   "side": "BUY",
+   "quantity": 600,
+   "price": 3.86,
+   "amount": 2316.0,
+   "fee": 5.0,
+   "cashAfter": 79194.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002977",
+   "side": "BUY",
+   "quantity": 100,
+   "price": 15.11,
+   "amount": 1511.0,
+   "fee": 5.0,
+   "cashAfter": 81515.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002694",
+   "side": "BUY",
+   "quantity": 800,
+   "price": 2.88,
+   "amount": 2304.0,
+   "fee": 5.0,
+   "cashAfter": 83031.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002691",
+   "side": "BUY",
+   "quantity": 700,
+   "price": 3.55,
+   "amount": 2485.0,
+   "fee": 5.0,
+   "cashAfter": 85340.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002592",
+   "side": "BUY",
+   "quantity": 500,
+   "price": 4.99,
+   "amount": 2495.0,
+   "fee": 5.0,
+   "cashAfter": 87830.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002227",
+   "side": "BUY",
+   "quantity": 500,
+   "price": 4.91,
+   "amount": 2455.0,
+   "fee": 5.0,
+   "cashAfter": 90330.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002168",
+   "side": "BUY",
+   "quantity": 1000,
+   "price": 2.48,
+   "amount": 2480.0,
+   "fee": 5.0,
+   "cashAfter": 92790.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002109",
+   "side": "BUY",
+   "quantity": 1000,
+   "price": 2.33,
+   "amount": 2330.0,
+   "fee": 5.0,
+   "cashAfter": 95275.0,
+   "realizedPnl": null,
+   "backfill": true
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "000793",
+   "side": "BUY",
+   "quantity": 1500,
+   "price": 1.59,
+   "amount": 2385.0,
+   "fee": 5.0,
+   "cashAfter": 97610.0,
+   "realizedPnl": null,
+   "backfill": true
+  }
+ ],
+ "orders": [
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688459",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688391",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688283",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688189",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688184",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 200
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688093",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "688055",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 800
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "605336",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 200
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "605199",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603869",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603825",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603789",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603685",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "603189",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600965",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600615",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600543",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 600
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600365",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 800
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600289",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600119",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 600
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600084",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 700
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600080",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 700
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "600053",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 400
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300701",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 300
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300555",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 200
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300462",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 200
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300301",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 900
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300205",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 600
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300081",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1000
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "300076",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 600
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002977",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 100
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002694",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 800
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002691",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 700
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002592",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 500
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002227",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 500
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002168",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1000
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "002109",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1000
+  },
+  {
+   "date": "2026-12-21",
+   "signalDate": "2026-12-18",
+   "code": "000793",
+   "side": "BUY",
+   "status": "FILLED",
+   "quantity": 1500
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-12-18",
+   "equity": 100000.0,
+   "cash": 100000.0,
+   "holdingsValue": 0.0,
+   "nav": 1.0,
+   "benchmarkNav": 1.0,
+   "nHoldings": 0,
+   "fees": 0.0,
+   "backfill": true,
+   "base": true
+  },
+  {
+   "date": "2026-12-21",
+   "equity": 101298.0,
+   "cash": 14665.0,
+   "holdingsValue": 86633.0,
+   "nav": 1.01298,
+   "benchmarkNav": 0.99918811,
+   "nHoldings": 38,
+   "fees": 190.0,
+   "backfill": true,
+   "base": false
+  },
+  {
+   "date": "2026-12-22",
+   "equity": 101157.0,
+   "cash": 14665.0,
+   "holdingsValue": 86492.0,
+   "nav": 1.01157,
+   "benchmarkNav": 0.9914426,
+   "nHoldings": 38,
+   "fees": 0.0,
+   "backfill": true,
+   "base": false
+  }
+ ],
+ "warnings": [
+  "数据缺口：002109 缺少部分交易日，订单可能跳过",
+  "数据缺口：002168 缺少部分交易日，订单可能跳过",
+  "数据缺口：002592 缺少部分交易日，订单可能跳过",
+  "数据缺口：300205 缺少部分交易日，订单可能跳过",
+  "数据缺口：300301 缺少部分交易日，订单可能跳过",
+  "数据缺口：300555 缺少部分交易日，订单可能跳过",
+  "数据缺口：600053 缺少部分交易日，订单可能跳过",
+  "数据缺口：600080 缺少部分交易日，订单可能跳过",
+  "数据缺口：600084 缺少部分交易日，订单可能跳过",
+  "数据缺口：600119 缺少部分交易日，订单可能跳过",
+  "数据缺口：600289 缺少部分交易日，订单可能跳过",
+  "数据缺口：600365 缺少部分交易日，订单可能跳过",
+  "数据缺口：600543 缺少部分交易日，订单可能跳过",
+  "数据缺口：600965 缺少部分交易日，订单可能跳过",
+  "数据缺口：603189 缺少部分交易日，订单可能跳过",
+  "数据缺口：603685 缺少部分交易日，订单可能跳过",
+  "数据缺口：605199 缺少部分交易日，订单可能跳过",
+  "数据缺口：605336 缺少部分交易日，订单可能跳过",
+  "数据缺口：688184 缺少部分交易日，订单可能跳过",
+  "当前目标含 30 只 ST：000793, 002109, 002168, 002227, 002592, 002691, 002694, 002977, 300076, 300081, 300205, 300301, 300462, 300555, 600053, 600080, 600084, 600119, 600289, 600365, 600543, 600965, 603189, 603789, 603825, 603869, 605199, 605336, 688184, 688189；历史策略未使用逐日 ST 过滤，需重点跟踪退市风险"
+ ],
+ "riskFlags": {
+  "targetStCount": 30,
+  "targetStCodes": [
+   "000793",
+   "002109",
+   "002168",
+   "002227",
+   "002592",
+   "002691",
+   "002694",
+   "002977",
+   "300076",
+   "300081",
+   "300205",
+   "300301",
+   "300462",
+   "300555",
+   "600053",
+   "600080",
+   "600084",
+   "600119",
+   "600289",
+   "600365",
+   "600543",
+   "600965",
+   "603189",
+   "603789",
+   "603825",
+   "603869",
+   "605199",
+   "605336",
+   "688184",
+   "688189"
+  ],
+  "holdingStCount": 30,
+  "holdingStCodes": [
+   "000793",
+   "002109",
+   "002168",
+   "002227",
+   "002592",
+   "002691",
+   "002694",
+   "002977",
+   "300076",
+   "300081",
+   "300205",
+   "300301",
+   "300462",
+   "300555",
+   "600053",
+   "600080",
+   "600084",
+   "600119",
+   "600289",
+   "600365",
+   "600543",
+   "600965",
+   "603189",
+   "603789",
+   "603825",
+   "603869",
+   "605199",
+   "605336",
+   "688184",
+   "688189"
+  ]
+ },
+ "limitations": [
+  "影子盘不连接券商、不自动下单，不影响真实持仓。",
+  "初始化复盘不计入正式前瞻天数；120个新交易日完成后才形成第一段前瞻证据。",
+  "公司行动、非一字涨跌停排队和真实盘口冲击仍需人工复核；停牌持仓按最近有效价估值。"
+ ]
+}
