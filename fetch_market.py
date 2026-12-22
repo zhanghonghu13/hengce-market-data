@@ -865,6 +865,26 @@ def main() -> None:
         if index < len(pool) - 1:
             time.sleep(HIST_DELAY)
 
+    data_as_of = max(stock["candles"][-1]["date"] for stock in stocks)
+    for stock in stocks:
+        code = stock["code"]
+        latest = stock["candles"][-1]["date"]
+        if code in stale_codes or latest >= data_as_of:
+            continue
+        refreshed, _stale, error, mode = resolve_history(symbol_by_code[code], stock["candles"], end_day)
+        if refreshed is not None and refreshed[-1]["date"] >= data_as_of:
+            stock["candles"] = refreshed
+            print(f"{code} 日K补抓成功：{mode} · 截至 {refreshed[-1]['date']}", flush=True)
+        else:
+            latest = stock["candles"][-1]["date"]
+            stale_codes.append(code)
+            message = f"日K落后于快照日期 {data_as_of}，补抓后仍截至 {latest}"
+            if error:
+                message += f"；{str(error)[:120]}"
+            failures.append({"code": code, "message": message})
+            print(f"{code} {message}", flush=True)
+        time.sleep(HIST_DELAY)
+
     total = len(pool)
     fresh_count = len(stocks) - len(stale_codes)
     required = (total * MIN_COVERAGE_NUM + MIN_COVERAGE_DEN - 1) // MIN_COVERAGE_DEN
@@ -875,7 +895,6 @@ def main() -> None:
             f"深度池日 K 有效 {len(stocks)}/{total} 只（新抓 {fresh_count} 只、旧历史兜底 {len(stale_codes)} 只），"
             f"低于 {MIN_COVERAGE_NUM * 100 // MIN_COVERAGE_DEN}% 覆盖要求（至少 {required} 只），保留既有快照不覆盖"
         )
-    data_as_of = max(stock["candles"][-1]["date"] for stock in stocks)
     print(f"深度池行情完成：有效 {len(stocks)}/{total} 只（新抓 {fresh_count}、旧历史兜底 {len(stale_codes)}、失败 {len(failures)}），数据截至 {data_as_of}", flush=True)
 
     # 3) 研究数据：仅持仓 + 深度池高分，最多 12 只；失败只记入 researchFailures
