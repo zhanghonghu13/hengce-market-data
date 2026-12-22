@@ -1,14 +1,14 @@
 {
  "version": "shadow-nobj-100k-v1",
  "status": "active",
- "generatedAt": "2026-12-22T09:45:31.769368+00:00",
+ "generatedAt": "2026-12-22T13:55:09.854815+00:00",
  "dataAsOf": "2026-12-22",
  "deploymentDate": "2026-12-22",
  "strategy": {
   "name": "多因子改进版 · 10万影子盘",
   "initialCash": 100000.0,
-  "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；剔除北交所；Top40；日频；排名缓冲25%",
-  "execution": "T日收盘信号，T+1未复权开盘价，100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，成交量上限10%"
+  "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所；Top40；每日计算/5交易日调仓；排名缓冲25%",
+  "execution": "每日更新名单，每5个交易日按T日收盘信号在T+1未复权开盘价调仓，100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，信号日成交量上限10%"
  },
  "validation": {
   "liveDays": 0,
