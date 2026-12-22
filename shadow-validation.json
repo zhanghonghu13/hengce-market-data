@@ -1,7 +1,7 @@
 {
  "version": "shadow-nobj-100k-v1",
  "status": "active",
- "generatedAt": "2026-12-22T15:44:35.860734+00:00",
+ "generatedAt": "2026-12-22T16:20:18.185624+00:00",
  "dataAsOf": "2026-12-22",
  "deploymentDate": "2026-12-22",
  "strategy": {
@@ -417,202 +417,282 @@
   {
    "code": "000677",
    "name": "ST海龙",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.36580032,
+   "rank": 17
   },
   {
    "code": "001226",
    "name": "拓山重工",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.16493021,
+   "rank": 38
   },
   {
    "code": "002323",
    "name": "*ST雅博",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.16441081,
+   "rank": 39
   },
   {
    "code": "002512",
    "name": "ST达华",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.18166024,
+   "rank": 37
   },
   {
    "code": "002569",
    "name": "*ST步森",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.35567028,
+   "rank": 18
   },
   {
    "code": "002650",
    "name": "ST加加",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.40087892,
+   "rank": 15
   },
   {
    "code": "002694",
    "name": "*ST顾地",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.15006269,
+   "rank": 40
   },
   {
    "code": "002932",
    "name": "*ST明德",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.48611525,
+   "rank": 13
   },
   {
    "code": "002991",
    "name": "甘源食品",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.28542622,
+   "rank": 23
   },
   {
    "code": "300092",
    "name": "科新机电",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.18663672,
+   "rank": 36
   },
   {
    "code": "300173",
    "name": "ST福能",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.2909018,
+   "rank": 21
   },
   {
    "code": "300460",
    "name": "ST惠伦",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.93208608,
+   "rank": 4
   },
   {
    "code": "300787",
    "name": "海能实业",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.28047832,
+   "rank": 25
   },
   {
    "code": "300793",
    "name": "佳禾智能",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.18954147,
+   "rank": 34
   },
   {
    "code": "300983",
    "name": "尤安设计",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.25937694,
+   "rank": 26
   },
   {
    "code": "301097",
    "name": "天益医疗",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.54138317,
+   "rank": 8
   },
   {
    "code": "301332",
    "name": "德尔玛",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.22916712,
+   "rank": 30
   },
   {
    "code": "301386",
    "name": "未来电器",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.47589443,
+   "rank": 14
   },
   {
    "code": "301446",
    "name": "福事特",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.2211386,
+   "rank": 32
   },
   {
    "code": "301589",
    "name": "诺瓦星云",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.24016993,
+   "rank": 29
   },
   {
    "code": "600136",
    "name": "ST明诚",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.19724239,
+   "rank": 33
   },
   {
    "code": "600238",
    "name": "ST椰岛",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.63797411,
+   "rank": 5
   },
   {
    "code": "600289",
    "name": "ST信通",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 2.03005025,
+   "rank": 2
   },
   {
    "code": "600365",
    "name": "ST通葡",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.55190335,
+   "rank": 7
   },
   {
    "code": "600476",
    "name": "*ST湘邮",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 2.03272048,
+   "rank": 1
   },
   {
    "code": "600530",
    "name": "ST交昂",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.25414987,
+   "rank": 27
   },
   {
    "code": "600624",
    "name": "ST复华",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.250764,
+   "rank": 28
   },
   {
    "code": "600753",
    "name": "ST海钦",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.50899855,
+   "rank": 10
   },
   {
    "code": "600894",
    "name": "广日股份",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.28807101,
+   "rank": 22
   },
   {
    "code": "600927",
    "name": "永安期货",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.50138962,
+   "rank": 12
   },
   {
    "code": "600928",
    "name": "西安银行",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.22682386,
+   "rank": 31
   },
   {
    "code": "600939",
    "name": "重庆建工",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.18902913,
+   "rank": 35
   },
   {
    "code": "600960",
    "name": "渤海汽车",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.50867497,
+   "rank": 11
   },
   {
    "code": "601528",
    "name": "瑞丰银行",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.39677576,
+   "rank": 16
   },
   {
    "code": "603231",
    "name": "索宝蛋白",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.55505981,
+   "rank": 6
   },
   {
    "code": "603261",
    "name": "立航科技",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.29484302,
+   "rank": 20
   },
   {
    "code": "603311",
    "name": "金海高科",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.28054699,
+   "rank": 24
   },
   {
    "code": "603515",
    "name": "欧普照明",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.33951039,
+   "rank": 19
   },
   {
    "code": "603689",
    "name": "皖天然气",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.53915827,
+   "rank": 9
   },
   {
    "code": "603869",
    "name": "ST智知",
-   "weight": 0.025
+   "weight": 0.025,
+   "score": 1.93748649,
+   "rank": 3
   }
  ],
  "targetSignalDate": "2026-12-22",
