@@ -242,6 +242,15 @@
    "603515": 0.025,
    "603689": 0.025,
    "603869": 0.025
+  },
+  "riskOn": true,
+  "marketState": {
+   "window": 20,
+   "threshold": 0.5,
+   "validCount": 4597,
+   "aboveCount": 2818,
+   "breadth20": 0.61300848,
+   "riskOn": true
   }
  },
  "currentTargets": {
@@ -1574,9 +1583,18 @@
    "603515": 0.025,
    "603689": 0.025,
    "603869": 0.025
+  },
+  "riskOn": true,
+  "marketState": {
+   "window": 20,
+   "threshold": 0.5,
+   "validCount": 4597,
+   "aboveCount": 2818,
+   "breadth20": 0.61300848,
+   "riskOn": true
   }
  },
- "strategyVersion": "daily-ma20-ma60-n5-v1",
+ "strategyVersion": "daily-ma20-ma60-breadth20-n5-v2",
  "rebalanceEvery": 5,
  "rebalanceAnchorDate": "2026-12-22"
 }
