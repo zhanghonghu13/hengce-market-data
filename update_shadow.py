@@ -20,7 +20,7 @@ STRATEGY_PATH = ROOT / "multifactor-targets.json"
 SCREENER_PATH = ROOT / "screener.json"
 UNIVERSE_PATH = ROOT / "universe-names.json"
 TARGET_NAME = "UPGRADE_NOBJ_100K_N40"
-STRATEGY_VERSION = "daily-ma20-ma60-n5-v1"
+STRATEGY_VERSION = "daily-ma20-ma60-breadth20-n5-v2"
 REBALANCE_EVERY = 5
 
 if os.name == "nt":
@@ -63,8 +63,10 @@ def load_names() -> dict[str, str]:
 def load_target() -> dict:
     payload = json.loads(STRATEGY_PATH.read_text(encoding="utf-8"))
     target = payload["latestSignalTargets"][TARGET_NAME]
-    if not target.get("weights") or target["asOf"] > str(date.today()):
-        raise RuntimeError("多因子信号缺失或日期无效，请先运行 npm run research:multifactor")
+    if not target.get("weights") and target.get("riskOn", True):
+        raise RuntimeError("多因子风险开启信号缺少目标权重，请先运行 npm run research:multifactor")
+    if target["asOf"] > str(date.today()):
+        raise RuntimeError("多因子信号日期无效，请先运行 npm run research:multifactor")
     return target
 
 
@@ -124,13 +126,15 @@ def public_view(state: dict, names: dict[str, str], warnings: list[str]) -> dict
         "dataAsOf": state["lastProcessedDate"], "deploymentDate": state["deploymentDate"],
         "strategy": {
             "name": "多因子改进版 · 10万影子盘", "initialCash": state["initialCash"],
-            "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所/科创板；Top40；每日计算/5交易日调仓；排名缓冲25%",
-            "execution": "每日更新名单，每5个交易日按T日收盘信号在T+1未复权开盘价调仓，100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，信号日成交量上限10%",
+            "rule": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所/科创板；市场宽度≥50%否则空仓；Top40；每日计算/5交易日调仓；排名缓冲25%",
+            "execution": "每日更新名单；每5个交易日检查市场宽度，低于50%时空仓，否则按T日收盘信号在T+1未复权开盘价调仓；100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，信号日成交量上限10%",
         },
         "validation": {key: summary[key] for key in ("liveDays", "backfillDays", "targetDays", "progress")},
         "metrics": summary, "holdings": holdings,
         "targets": [{"code": code, "name": names.get(code, code), "weight": weight} for code, weight in target["weights"].items()],
         "targetSignalDate": target["signalDate"],
+        "riskOn": target.get("riskOn", True),
+        "marketState": target.get("marketState"),
         "pendingRebalance": state.get("pendingRebalance") is not None,
         "trades": list(reversed(state["trades"][-50:])),
         "orders": list(reversed(state["orders"][-80:])),
@@ -160,7 +164,10 @@ def main() -> int:
     elif state.get("strategyVersion") == STRATEGY_VERSION and state["rebalanceAnchorDate"] not in benchmark:
         raise RuntimeError("基准缺少调仓锚点，拒绝更新影子盘")
 
-    latest_target = {"signalDate": target["asOf"], "weights": target["weights"]}
+    latest_target = {
+        "signalDate": target["asOf"], "weights": target["weights"],
+        "riskOn": target.get("riskOn", True), "marketState": target.get("marketState"),
+    }
     state["latestTargets"] = latest_target
     if state.get("strategyVersion") != STRATEGY_VERSION:
         state["strategyVersion"] = STRATEGY_VERSION
@@ -191,7 +198,7 @@ def main() -> int:
         if index % 10 == 0 or index == len(codes):
             print(f"[shadow] 行情 {index}/{len(codes)}，失败 {len(warnings)}", flush=True)
         time.sleep(0.08)
-    if not market_by_code:
+    if codes and not market_by_code:
         raise RuntimeError("全部影子盘行情获取失败，未修改账户")
 
     processed = []

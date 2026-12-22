@@ -18,7 +18,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "multifactor-targets.json"
-VERSION = "multifactor-cloud-targets-v3-ma-n5"
+VERSION = "multifactor-cloud-targets-v4-breadth20-n5"
 NAMES_PATH = ROOT / "universe-names.json"
 LISTING_PATH = ROOT / "listing-dates.json"
 INDUSTRY_PATH = ROOT / "industry-map.json"
@@ -279,7 +279,36 @@ def ma20_above_ma60(bars: list[dict]) -> bool:
     return bool(np.isfinite(closes).all() and closes[-20:].mean() > closes.mean())
 
 
-def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, listing: dict[str, str], industries: dict[str, str], bars_by_code: dict[str, list], previous_holdings: dict[str, set[str]]) -> dict:
+def market_breadth20(names: dict[str, str], bars_by_code: dict[str, list], signal_date: str) -> dict:
+    valid = 0
+    above = 0
+    for code in sorted(names):
+        if code.startswith(("4", "8", "92", "688", "689")):
+            continue
+        bars = [bar for bar in bars_by_code.get(code, []) if bar["date"] <= signal_date and bar.get("close", 0) > 0]
+        if len(bars) < 20 or bars[-1]["date"] != signal_date:
+            continue
+        closes = np.array([bar["close"] for bar in bars[-20:]], dtype=float)
+        if not np.isfinite(closes).all():
+            continue
+        valid += 1
+        above += int(closes[-1] > closes.mean())
+    breadth = above / valid if valid else 0.0
+    return {
+        "window": 20, "threshold": 0.50, "validCount": valid, "aboveCount": above,
+        "breadth20": round(breadth, 8), "riskOn": bool(valid > 0 and breadth >= 0.50),
+    }
+
+
+def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, listing: dict[str, str], industries: dict[str, str], bars_by_code: dict[str, list], previous_holdings: dict[str, set[str]], market: dict) -> dict:
+    if not market["riskOn"]:
+        return {
+            name: {
+                "asOf": signal_date, "codes": [], "weights": {}, "riskOn": False, "marketState": market,
+                "note": "市场宽度低于50%，本期目标为空仓；组合在下一调仓执行日转为现金",
+            }
+            for name in ("UPGRADE_NOBJ_1M_N50", "UPGRADE_NOBJ_100K_N40")
+        }
     codes = sorted(names)
     amount20 = np.full(len(codes), np.nan)
     market_cap = np.full(len(codes), np.nan)
@@ -316,7 +345,8 @@ def build_targets(names: dict[str, str], calendar: list[str], signal_date: str, 
         selected = sorted(select_with_buffer(eligible, top_n, previous_holdings.get(name, set())))
         targets[name] = {
             "asOf": signal_date, "codes": selected, "weights": capped_weights(selected, industries, max_weight),
-            "note": "每日收盘信号，MA20>MA60 且满足多因子排名；组合每5个交易日调仓",
+            "riskOn": True, "marketState": market,
+            "note": "每日收盘信号，市场宽度至少50%，MA20>MA60 且满足多因子排名；组合每5个交易日调仓",
         }
     return targets
 
@@ -385,15 +415,16 @@ def main() -> int:
     if shadow_path.exists() and not args.sample:
         shadow = json.loads(shadow_path.read_text(encoding="utf-8"))
         previous_holdings["UPGRADE_NOBJ_100K_N40"] = set(shadow.get("holdings", {}))
-    targets = build_targets(names, calendar, signal_date, listing, industries, bars_by_code, previous_holdings)
+    market = market_breadth20(names, bars_by_code, signal_date)
+    targets = build_targets(names, calendar, signal_date, listing, industries, bars_by_code, previous_holdings, market)
     payload = {
         "version": VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所/科创板；每日计算/5交易日调仓；排名缓冲25%；行业上限25%",
+        "dataAsOf": signal_date, "strategy": "SIZE_CLEAN 50% + 反向AMT20 50%；MA20>MA60；剔除北交所/科创板；市场宽度≥50%否则空仓；每日计算/5交易日调仓；排名缓冲25%；行业上限25%",
         "coverage": {"universe": len(codes), "fetched": len(bars_by_code), "successRatio": coverage, "signalRatio": signal_coverage, "failures": failures[:100]},
-        "names": names, "latestSignalTargets": targets,
+        "marketState": market, "names": names, "latestSignalTargets": targets,
     }
     atomic_write(Path(args.output), payload)
-    print(f"[multifactor] 信号 {signal_date} 已生成，Top40={len(targets['UPGRADE_NOBJ_100K_N40']['codes'])}，覆盖 {coverage:.1%}/{signal_coverage:.1%}", flush=True)
+    print(f"[multifactor] 信号 {signal_date} 已生成，Top40={len(targets['UPGRADE_NOBJ_100K_N40']['codes'])}，宽度={market['breadth20']:.1%}，风险开启={market['riskOn']}，覆盖 {coverage:.1%}/{signal_coverage:.1%}", flush=True)
     return 0
 
 
