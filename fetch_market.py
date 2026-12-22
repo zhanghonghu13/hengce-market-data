@@ -20,8 +20,8 @@ OUTPUT_SCREENER = OUTPUT_DIR / "screener.json"
 OUTPUT_MANIFEST = OUTPUT_DIR / "manifest.json"
 
 # 实际持仓：即使不在粗筛前 DEEP_LIMIT 名内，也要追加进深度池
-HOLDINGS = ("sh600103", "sh601899", "sz002685")
-HOLDING_NAMES = {"sh600103": "青山纸业", "sh601899": "紫金矿业", "sz002685": "华东重机"}
+HOLDINGS = ("sh600103", "sh601899", "sz002685", "sh600988")
+HOLDING_NAMES = {"sh600103": "青山纸业", "sh601899": "紫金矿业", "sz002685": "华东重机", "sh600988": "赤峰黄金"}
 
 # 第一层：全市场粗筛 → 深度池
 DEEP_DEFAULT = 80
