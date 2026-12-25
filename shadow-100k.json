@@ -4,169 +4,169 @@
  "initialCash": 100000.0,
  "cash": 31553.66,
  "deploymentDate": "2026-12-22",
- "currentSignalDate": "2026-12-23",
- "lastProcessedDate": "2026-12-23",
+ "currentSignalDate": "2026-12-25",
+ "lastProcessedDate": "2026-12-25",
  "benchmarkBaseClose": 3990.7,
  "holdings": {
   "002694": {
    "shares": 800,
    "costTotal": 2309.0,
-   "lastPrice": 2.95
+   "lastPrice": 2.92
   },
   "600289": {
    "shares": 500,
    "costTotal": 2529.0,
-   "lastPrice": 4.82
+   "lastPrice": 4.46
   },
   "600365": {
    "shares": 900,
    "costTotal": 2583.0,
-   "lastPrice": 2.76
+   "lastPrice": 2.62
   },
   "603869": {
    "shares": 300,
    "costTotal": 2396.0,
-   "lastPrice": 7.7
+   "lastPrice": 7.27
   },
   "000677": {
    "shares": 1400,
    "costTotal": 2371.0,
-   "lastPrice": 1.69
+   "lastPrice": 1.52
   },
   "002323": {
    "shares": 2100,
    "costTotal": 2399.0,
-   "lastPrice": 1.1
+   "lastPrice": 1.03
   },
   "002512": {
    "shares": 600,
    "costTotal": 2345.0,
-   "lastPrice": 3.86
+   "lastPrice": 3.66
   },
   "002569": {
    "shares": 200,
    "costTotal": 2077.0,
-   "lastPrice": 10.0
+   "lastPrice": 9.63
   },
   "002650": {
    "shares": 300,
    "costTotal": 1928.0,
-   "lastPrice": 6.5
+   "lastPrice": 5.27
   },
   "002932": {
    "shares": 100,
    "costTotal": 1583.0,
-   "lastPrice": 15.3
+   "lastPrice": 14.87
   },
   "300092": {
    "shares": 200,
    "costTotal": 2355.0,
-   "lastPrice": 12.24
+   "lastPrice": 12.1
   },
   "300173": {
    "shares": 700,
    "costTotal": 2448.0,
-   "lastPrice": 3.51
+   "lastPrice": 3.3
   },
   "300460": {
    "shares": 200,
    "costTotal": 1691.0,
-   "lastPrice": 8.4
+   "lastPrice": 7.57
   },
   "300787": {
    "shares": 100,
    "costTotal": 1524.0,
-   "lastPrice": 15.12
+   "lastPrice": 14.93
   },
   "300793": {
    "shares": 200,
    "costTotal": 2489.0,
-   "lastPrice": 12.18
+   "lastPrice": 11.53
   },
   "301332": {
    "shares": 300,
    "costTotal": 2234.0,
-   "lastPrice": 7.36
+   "lastPrice": 7.07
   },
   "301386": {
    "shares": 100,
    "costTotal": 2124.0,
-   "lastPrice": 20.91
+   "lastPrice": 19.94
   },
   "600136": {
    "shares": 1500,
    "costTotal": 2360.0,
-   "lastPrice": 1.58
+   "lastPrice": 1.4
   },
   "600238": {
    "shares": 600,
    "costTotal": 2393.0,
-   "lastPrice": 3.91
+   "lastPrice": 3.8
   },
   "600476": {
    "shares": 200,
    "costTotal": 2325.0,
-   "lastPrice": 11.32
+   "lastPrice": 10.84
   },
   "600530": {
    "shares": 500,
    "costTotal": 2345.0,
-   "lastPrice": 4.38
+   "lastPrice": 4.18
   },
   "600624": {
    "shares": 400,
    "costTotal": 2069.0,
-   "lastPrice": 5.12
+   "lastPrice": 4.63
   },
   "600753": {
    "shares": 100,
    "costTotal": 1278.0,
-   "lastPrice": 12.48
+   "lastPrice": 12.5
   },
   "600894": {
    "shares": 300,
    "costTotal": 2300.0,
-   "lastPrice": 7.72
+   "lastPrice": 7.71
   },
   "600927": {
    "shares": 100,
    "costTotal": 1294.0,
-   "lastPrice": 12.86
+   "lastPrice": 13.01
   },
   "600928": {
    "shares": 600,
    "costTotal": 2177.0,
-   "lastPrice": 3.66
+   "lastPrice": 3.63
   },
   "600939": {
    "shares": 900,
    "costTotal": 2318.0,
-   "lastPrice": 2.52
+   "lastPrice": 2.41
   },
   "600960": {
    "shares": 600,
    "costTotal": 2483.0,
-   "lastPrice": 4.12
+   "lastPrice": 4.02
   },
   "601528": {
    "shares": 400,
    "costTotal": 2165.0,
-   "lastPrice": 5.52
+   "lastPrice": 5.5
   },
   "603231": {
    "shares": 100,
    "costTotal": 1785.0,
-   "lastPrice": 17.49
+   "lastPrice": 17.24
   },
   "603515": {
    "shares": 100,
    "costTotal": 1576.0,
-   "lastPrice": 15.7
+   "lastPrice": 16.43
   },
   "603689": {
    "shares": 300,
    "costTotal": 2327.0,
-   "lastPrice": 7.78
+   "lastPrice": 7.65
   }
  },
  "pendingRebalance": null,
@@ -217,840 +217,764 @@
  },
  "marketCache": {
   "000793": {
-   "date": "2026-12-23",
-   "open": 1.61,
-   "high": 1.62,
-   "low": 1.55,
-   "close": 1.55,
-   "volume": 11592000.0,
-   "previousClose": 1.62,
-   "volumeShares": 11592000.0,
-   "signalVolumeShares": 11684400.0
+   "date": "2026-12-25",
+   "open": 1.52,
+   "high": 1.57,
+   "low": 1.5,
+   "close": 1.51,
+   "volume": 10901700.0,
+   "previousClose": 1.54,
+   "volumeShares": 10901700.0
   },
   "002109": {
-   "date": "2026-12-23",
-   "open": 2.36,
-   "high": 2.36,
-   "low": 2.3,
-   "close": 2.31,
-   "volume": 2055100.0,
-   "previousClose": 2.36,
-   "volumeShares": 2055100.0,
-   "signalVolumeShares": 2079400.0
+   "date": "2026-12-25",
+   "open": 2.27,
+   "high": 2.28,
+   "low": 2.15,
+   "close": 2.18,
+   "volume": 8357700.0,
+   "previousClose": 2.28,
+   "volumeShares": 8357700.0
   },
   "002168": {
-   "date": "2026-12-23",
-   "open": 2.39,
-   "high": 2.4,
-   "low": 2.33,
-   "close": 2.34,
-   "volume": 2835400.0,
-   "previousClose": 2.4,
-   "volumeShares": 2835400.0,
-   "signalVolumeShares": 3642200.0
+   "date": "2026-12-25",
+   "open": 2.25,
+   "high": 2.25,
+   "low": 2.12,
+   "close": 2.19,
+   "volume": 7555800.0,
+   "previousClose": 2.28,
+   "volumeShares": 7555800.0
   },
   "002227": {
-   "date": "2026-12-23",
-   "open": 5.18,
-   "high": 5.23,
-   "low": 4.99,
-   "close": 5.02,
-   "volume": 1337300.0,
-   "previousClose": 5.15,
-   "volumeShares": 1337300.0,
-   "signalVolumeShares": 1087400.0
+   "date": "2026-12-25",
+   "open": 4.9,
+   "high": 4.9,
+   "low": 4.45,
+   "close": 4.45,
+   "volume": 5162900.0,
+   "previousClose": 4.94,
+   "volumeShares": 5162900.0
   },
   "002592": {
-   "date": "2026-12-23",
-   "open": 4.83,
-   "high": 4.83,
-   "low": 4.6,
-   "close": 4.62,
-   "volume": 3457800.0,
-   "previousClose": 4.85,
-   "volumeShares": 3457800.0,
-   "signalVolumeShares": 2277600.0
+   "date": "2026-12-25",
+   "open": 4.6,
+   "high": 4.6,
+   "low": 4.38,
+   "close": 4.4,
+   "volume": 2951400.0,
+   "previousClose": 4.62,
+   "volumeShares": 2951400.0
   },
   "002691": {
-   "date": "2026-12-23",
-   "open": 3.64,
-   "high": 3.74,
-   "low": 3.6,
-   "close": 3.63,
-   "volume": 1860400.0,
-   "previousClose": 3.65,
-   "volumeShares": 1860400.0,
-   "signalVolumeShares": 1414000.0
+   "date": "2026-12-25",
+   "open": 3.44,
+   "high": 3.47,
+   "low": 3.2,
+   "close": 3.3,
+   "volume": 4257900.0,
+   "previousClose": 3.45,
+   "volumeShares": 4257900.0
   },
   "002694": {
-   "date": "2026-12-23",
-   "open": 2.96,
-   "high": 2.99,
-   "low": 2.9,
-   "close": 2.95,
-   "volume": 1369500.0,
-   "previousClose": 2.94,
-   "volumeShares": 1369500.0,
-   "signalVolumeShares": 1206300.0
+   "date": "2026-12-25",
+   "open": 2.95,
+   "high": 2.95,
+   "low": 2.86,
+   "close": 2.92,
+   "volume": 1496200.0,
+   "previousClose": 2.95,
+   "volumeShares": 1496200.0
   },
   "002977": {
-   "date": "2026-12-23",
-   "open": 15.3,
-   "high": 16.95,
-   "low": 15.3,
-   "close": 16.22,
-   "volume": 2200700.0,
-   "previousClose": 15.49,
-   "volumeShares": 2200700.0,
-   "signalVolumeShares": 798400.0
+   "date": "2026-12-25",
+   "open": 16.65,
+   "high": 17.71,
+   "low": 16.46,
+   "close": 16.91,
+   "volume": 1480100.0,
+   "previousClose": 16.55,
+   "volumeShares": 1480100.0
   },
   "300076": {
-   "date": "2026-12-23",
-   "open": 3.93,
-   "high": 4.05,
-   "low": 3.81,
-   "close": 3.86,
-   "volume": 5083300.0,
-   "previousClose": 3.92,
-   "volumeShares": 5083300.0,
-   "signalVolumeShares": 2526600.0
+   "date": "2026-12-25",
+   "open": 3.86,
+   "high": 3.86,
+   "low": 3.67,
+   "close": 3.71,
+   "volume": 5900100.0,
+   "previousClose": 3.86,
+   "volumeShares": 5900100.0
   },
   "300081": {
-   "date": "2026-12-23",
-   "open": 2.34,
-   "high": 2.38,
-   "low": 1.97,
-   "close": 2.04,
-   "volume": 25957600.0,
-   "previousClose": 2.4,
-   "volumeShares": 25957600.0,
-   "signalVolumeShares": 9790400.0
+   "date": "2026-12-25",
+   "open": 1.99,
+   "high": 1.99,
+   "low": 1.76,
+   "close": 1.82,
+   "volume": 16192500.0,
+   "previousClose": 1.98,
+   "volumeShares": 16192500.0
   },
   "300205": {
-   "date": "2026-12-23",
-   "open": 3.57,
-   "high": 3.57,
-   "low": 3.23,
-   "close": 3.39,
-   "volume": 2477200.0,
-   "previousClose": 3.53,
-   "volumeShares": 2477200.0,
-   "signalVolumeShares": 2206500.0
+   "date": "2026-12-25",
+   "open": 3.36,
+   "high": 3.41,
+   "low": 3.11,
+   "close": 3.12,
+   "volume": 1862300.0,
+   "previousClose": 3.28,
+   "volumeShares": 1862300.0
   },
   "300301": {
-   "date": "2026-12-23",
-   "open": 2.8,
-   "high": 2.86,
-   "low": 2.74,
-   "close": 2.76,
-   "volume": 3507500.0,
-   "previousClose": 2.74,
-   "volumeShares": 3507500.0,
-   "signalVolumeShares": 4052100.0
+   "date": "2026-12-25",
+   "open": 2.65,
+   "high": 2.67,
+   "low": 2.53,
+   "close": 2.57,
+   "volume": 6575500.0,
+   "previousClose": 2.68,
+   "volumeShares": 6575500.0
   },
   "300462": {
-   "date": "2026-12-23",
-   "open": 9.63,
-   "high": 9.74,
-   "low": 9.45,
-   "close": 9.58,
-   "volume": 412700.0,
-   "previousClose": 9.74,
-   "volumeShares": 412700.0,
-   "signalVolumeShares": 525100.0
+   "date": "2026-12-25",
+   "open": 9.65,
+   "high": 9.65,
+   "low": 9.24,
+   "close": 9.43,
+   "volume": 539600.0,
+   "previousClose": 9.65,
+   "volumeShares": 539600.0
   },
   "300555": {
-   "date": "2026-12-23",
-   "open": 10.17,
-   "high": 10.18,
-   "low": 9.91,
-   "close": 9.92,
-   "volume": 513600.0,
-   "previousClose": 10.17,
-   "volumeShares": 513600.0,
-   "signalVolumeShares": 226400.0
+   "date": "2026-12-25",
+   "open": 9.78,
+   "high": 9.88,
+   "low": 9.29,
+   "close": 9.3,
+   "volume": 945100.0,
+   "previousClose": 9.72,
+   "volumeShares": 945100.0
   },
   "300701": {
-   "date": "2026-12-23",
-   "open": 8.33,
-   "high": 8.39,
-   "low": 8.0,
-   "close": 8.09,
-   "volume": 2447900.0,
-   "previousClose": 8.31,
-   "volumeShares": 2447900.0,
-   "signalVolumeShares": 1773900.0
+   "date": "2026-12-25",
+   "open": 8.22,
+   "high": 8.22,
+   "low": 7.85,
+   "close": 7.86,
+   "volume": 2646500.0,
+   "previousClose": 8.15,
+   "volumeShares": 2646500.0
   },
   "300784": {
-   "date": "2026-12-23",
-   "open": 36.35,
-   "high": 37.37,
-   "low": 35.35,
-   "close": 35.6,
-   "volume": 927200.0,
-   "previousClose": 36.42,
-   "volumeShares": 927200.0,
-   "signalVolumeShares": 720600.0
+   "date": "2026-12-25",
+   "open": 35.89,
+   "high": 36.06,
+   "low": 34.24,
+   "close": 34.35,
+   "volume": 738300.0,
+   "previousClose": 35.82,
+   "volumeShares": 738300.0
   },
   "600053": {
-   "date": "2026-12-23",
-   "open": 6.13,
-   "high": 6.19,
-   "low": 6.02,
-   "close": 6.18,
-   "volume": 638600.0,
-   "previousClose": 6.1,
-   "volumeShares": 638600.0,
-   "signalVolumeShares": 891900.0
+   "date": "2026-12-25",
+   "open": 6.14,
+   "high": 6.14,
+   "low": 5.9,
+   "close": 6.03,
+   "volume": 1330300.0,
+   "previousClose": 6.16,
+   "volumeShares": 1330300.0
   },
   "600080": {
-   "date": "2026-12-23",
-   "open": 3.51,
-   "high": 3.53,
-   "low": 3.44,
-   "close": 3.46,
-   "volume": 1647400.0,
-   "previousClose": 3.53,
-   "volumeShares": 1647400.0,
-   "signalVolumeShares": 1379400.0
+   "date": "2026-12-25",
+   "open": 3.38,
+   "high": 3.38,
+   "low": 3.15,
+   "close": 3.2,
+   "volume": 3816800.0,
+   "previousClose": 3.38,
+   "volumeShares": 3816800.0
   },
   "600084": {
-   "date": "2026-12-23",
-   "open": 3.48,
-   "high": 3.51,
-   "low": 3.39,
-   "close": 3.42,
-   "volume": 1670500.0,
-   "previousClose": 3.48,
-   "volumeShares": 1670500.0,
-   "signalVolumeShares": 1698500.0
+   "date": "2026-12-25",
+   "open": 3.44,
+   "high": 3.66,
+   "low": 3.44,
+   "close": 3.57,
+   "volume": 4241400.0,
+   "previousClose": 3.42,
+   "volumeShares": 4241400.0
   },
   "600119": {
-   "date": "2026-12-23",
-   "open": 3.98,
-   "high": 3.99,
-   "low": 3.79,
-   "close": 3.8,
-   "volume": 1805300.0,
-   "previousClose": 3.99,
-   "volumeShares": 1805300.0,
-   "signalVolumeShares": 1952700.0
+   "date": "2026-12-25",
+   "open": 3.6,
+   "high": 3.62,
+   "low": 3.38,
+   "close": 3.45,
+   "volume": 4330400.0,
+   "previousClose": 3.65,
+   "volumeShares": 4330400.0
   },
   "600289": {
-   "date": "2026-12-23",
-   "open": 4.99,
-   "high": 4.99,
-   "low": 4.75,
-   "close": 4.82,
-   "volume": 1051600.0,
-   "previousClose": 4.94,
-   "volumeShares": 1051600.0,
-   "signalVolumeShares": 1534400.0
+   "date": "2026-12-25",
+   "open": 4.71,
+   "high": 4.71,
+   "low": 4.46,
+   "close": 4.46,
+   "volume": 1763800.0,
+   "previousClose": 4.71,
+   "volumeShares": 1763800.0
   },
   "600365": {
-   "date": "2026-12-23",
-   "open": 2.77,
-   "high": 2.8,
-   "low": 2.74,
-   "close": 2.76,
-   "volume": 1760100.0,
-   "previousClose": 2.78,
-   "volumeShares": 1760100.0,
-   "signalVolumeShares": 2582800.0
+   "date": "2026-12-25",
+   "open": 2.79,
+   "high": 2.79,
+   "low": 2.62,
+   "close": 2.62,
+   "volume": 2866400.0,
+   "previousClose": 2.77,
+   "volumeShares": 2866400.0
   },
   "600543": {
-   "date": "2026-12-23",
-   "open": 3.85,
-   "high": 3.89,
-   "low": 3.65,
-   "close": 3.7,
-   "volume": 3508900.0,
-   "previousClose": 3.88,
-   "volumeShares": 3508900.0,
-   "signalVolumeShares": 999700.0
+   "date": "2026-12-25",
+   "open": 3.56,
+   "high": 3.58,
+   "low": 3.36,
+   "close": 3.38,
+   "volume": 4187100.0,
+   "previousClose": 3.58,
+   "volumeShares": 4187100.0
   },
   "600615": {
-   "date": "2026-12-23",
-   "open": 7.64,
-   "high": 7.68,
-   "low": 7.27,
-   "close": 7.3,
-   "volume": 2605500.0,
-   "previousClose": 7.67,
-   "volumeShares": 2605500.0,
-   "signalVolumeShares": 2076600.0
+   "date": "2026-12-25",
+   "open": 7.26,
+   "high": 7.34,
+   "low": 6.95,
+   "close": 6.95,
+   "volume": 2440300.0,
+   "previousClose": 7.3,
+   "volumeShares": 2440300.0
   },
   "600965": {
-   "date": "2026-12-23",
-   "open": 1.87,
-   "high": 1.89,
-   "low": 1.77,
-   "close": 1.79,
-   "volume": 4519900.0,
-   "previousClose": 1.88,
-   "volumeShares": 4519900.0,
-   "signalVolumeShares": 1602000.0
+   "date": "2026-12-25",
+   "open": 1.61,
+   "high": 1.65,
+   "low": 1.54,
+   "close": 1.55,
+   "volume": 6366900.0,
+   "previousClose": 1.61,
+   "volumeShares": 6366900.0
   },
   "603189": {
-   "date": "2026-12-23",
-   "open": 8.31,
-   "high": 8.46,
-   "low": 8.15,
-   "close": 8.16,
-   "volume": 1221400.0,
-   "previousClose": 8.41,
-   "volumeShares": 1221400.0,
-   "signalVolumeShares": 1427000.0
+   "date": "2026-12-25",
+   "open": 8.04,
+   "high": 8.1,
+   "low": 7.83,
+   "close": 7.87,
+   "volume": 1618200.0,
+   "previousClose": 8.1,
+   "volumeShares": 1618200.0
   },
   "603685": {
-   "date": "2026-12-23",
-   "open": 21.46,
-   "high": 22.0,
-   "low": 20.33,
-   "close": 20.37,
-   "volume": 1346300.0,
-   "previousClose": 21.26,
-   "volumeShares": 1346300.0,
-   "signalVolumeShares": 1127400.0
+   "date": "2026-12-25",
+   "open": 22.08,
+   "high": 22.11,
+   "low": 20.24,
+   "close": 20.46,
+   "volume": 3109700.0,
+   "previousClose": 21.83,
+   "volumeShares": 3109700.0
   },
   "603789": {
-   "date": "2026-12-23",
-   "open": 5.4,
-   "high": 5.44,
-   "low": 5.25,
-   "close": 5.27,
-   "volume": 666000.0,
-   "previousClose": 5.4,
-   "volumeShares": 666000.0,
-   "signalVolumeShares": 1356800.0
+   "date": "2026-12-25",
+   "open": 5.24,
+   "high": 5.4,
+   "low": 5.09,
+   "close": 5.1,
+   "volume": 1363400.0,
+   "previousClose": 5.11,
+   "volumeShares": 1363400.0
   },
   "603825": {
-   "date": "2026-12-23",
-   "open": 6.81,
-   "high": 7.08,
-   "low": 6.68,
-   "close": 6.75,
-   "volume": 3599500.0,
-   "previousClose": 6.87,
-   "volumeShares": 3599500.0,
-   "signalVolumeShares": 5498500.0
+   "date": "2026-12-25",
+   "open": 6.61,
+   "high": 6.61,
+   "low": 6.31,
+   "close": 6.34,
+   "volume": 3507200.0,
+   "previousClose": 6.65,
+   "volumeShares": 3507200.0
   },
   "603869": {
-   "date": "2026-12-23",
-   "open": 7.85,
-   "high": 7.91,
-   "low": 7.65,
-   "close": 7.7,
-   "volume": 815300.0,
-   "previousClose": 7.93,
-   "volumeShares": 815300.0,
-   "signalVolumeShares": 576300.0
+   "date": "2026-12-25",
+   "open": 7.6,
+   "high": 7.63,
+   "low": 7.24,
+   "close": 7.27,
+   "volume": 1368700.0,
+   "previousClose": 7.64,
+   "volumeShares": 1368700.0
   },
   "605199": {
-   "date": "2026-12-23",
-   "open": 4.92,
-   "high": 4.97,
-   "low": 4.8,
-   "close": 4.87,
-   "volume": 755700.0,
-   "previousClose": 4.97,
-   "volumeShares": 755700.0,
-   "signalVolumeShares": 727000.0
+   "date": "2026-12-25",
+   "open": 4.93,
+   "high": 5.02,
+   "low": 4.84,
+   "close": 4.84,
+   "volume": 605700.0,
+   "previousClose": 5.02,
+   "volumeShares": 605700.0
   },
   "605336": {
-   "date": "2026-12-23",
-   "open": 10.3,
-   "high": 10.78,
-   "low": 10.04,
-   "close": 10.36,
-   "volume": 1997300.0,
-   "previousClose": 10.38,
-   "volumeShares": 1997300.0,
-   "signalVolumeShares": 1912900.0
+   "date": "2026-12-25",
+   "open": 9.7,
+   "high": 9.79,
+   "low": 9.09,
+   "close": 9.14,
+   "volume": 1376300.0,
+   "previousClose": 9.94,
+   "volumeShares": 1376300.0
   },
   "688055": {
-   "date": "2026-12-23",
-   "open": 3.01,
-   "high": 3.21,
-   "low": 2.99,
-   "close": 3.07,
-   "volume": 16127962.0,
-   "previousClose": 3.03,
-   "volumeShares": 16127962.0,
-   "signalVolumeShares": 7905603.0
+   "date": "2026-12-25",
+   "open": 3.03,
+   "high": 3.06,
+   "low": 2.86,
+   "close": 2.89,
+   "volume": 9050754.0,
+   "previousClose": 3.04,
+   "volumeShares": 9050754.0
   },
   "688080": {
-   "date": "2026-12-23",
-   "open": 30.26,
-   "high": 30.76,
-   "low": 29.33,
-   "close": 29.53,
-   "volume": 799359.0,
-   "previousClose": 30.43,
-   "volumeShares": 799359.0,
-   "signalVolumeShares": 610567.0
+   "date": "2026-12-25",
+   "open": 29.89,
+   "high": 30.04,
+   "low": 28.48,
+   "close": 28.5,
+   "volume": 657598.0,
+   "previousClose": 29.8,
+   "volumeShares": 657598.0
   },
   "688093": {
-   "date": "2026-12-23",
-   "open": 16.73,
-   "high": 16.97,
-   "low": 16.07,
-   "close": 16.33,
-   "volume": 1591463.0,
-   "previousClose": 16.8,
-   "volumeShares": 1591463.0,
-   "signalVolumeShares": 1143337.0
+   "date": "2026-12-25",
+   "open": 16.41,
+   "high": 16.61,
+   "low": 16.06,
+   "close": 16.17,
+   "volume": 1342795.0,
+   "previousClose": 16.48,
+   "volumeShares": 1342795.0
   },
   "688184": {
-   "date": "2026-12-23",
-   "open": 9.02,
-   "high": 9.06,
-   "low": 8.8,
-   "close": 8.81,
-   "volume": 489441.0,
-   "previousClose": 9.04,
-   "volumeShares": 489441.0,
-   "signalVolumeShares": 244382.0
+   "date": "2026-12-25",
+   "open": 8.73,
+   "high": 8.9,
+   "low": 8.58,
+   "close": 8.6,
+   "volume": 287186.0,
+   "previousClose": 8.82,
+   "volumeShares": 287186.0
   },
   "688189": {
-   "date": "2026-12-23",
-   "open": 5.52,
-   "high": 5.63,
-   "low": 5.43,
-   "close": 5.49,
-   "volume": 1543286.0,
+   "date": "2026-12-25",
+   "open": 5.44,
+   "high": 5.48,
+   "low": 4.96,
+   "close": 5.12,
+   "volume": 4210359.0,
    "previousClose": 5.49,
-   "volumeShares": 1543286.0,
-   "signalVolumeShares": 851853.0
+   "volumeShares": 4210359.0
   },
   "688283": {
-   "date": "2026-12-23",
-   "open": 21.0,
-   "high": 21.18,
-   "low": 19.74,
-   "close": 20.5,
-   "volume": 1244122.0,
-   "previousClose": 21.0,
-   "volumeShares": 1244122.0,
-   "signalVolumeShares": 978169.0
+   "date": "2026-12-25",
+   "open": 19.96,
+   "high": 20.13,
+   "low": 19.04,
+   "close": 19.09,
+   "volume": 927707.0,
+   "previousClose": 19.93,
+   "volumeShares": 927707.0
   },
   "688391": {
-   "date": "2026-12-23",
-   "open": 24.19,
-   "high": 24.38,
-   "low": 23.34,
-   "close": 23.59,
-   "volume": 1178318.0,
-   "previousClose": 24.12,
-   "volumeShares": 1178318.0,
-   "signalVolumeShares": 882485.0
+   "date": "2026-12-25",
+   "open": 23.65,
+   "high": 23.75,
+   "low": 22.55,
+   "close": 22.59,
+   "volume": 946409.0,
+   "previousClose": 23.51,
+   "volumeShares": 946409.0
   },
   "688459": {
-   "date": "2026-12-23",
-   "open": 7.8,
-   "high": 7.89,
-   "low": 7.68,
-   "close": 7.85,
-   "volume": 1206559.0,
-   "previousClose": 7.85,
-   "volumeShares": 1206559.0,
-   "signalVolumeShares": 1056579.0
+   "date": "2026-12-25",
+   "open": 7.93,
+   "high": 7.99,
+   "low": 7.73,
+   "close": 7.82,
+   "volume": 1236466.0,
+   "previousClose": 7.9,
+   "volumeShares": 1236466.0
   },
   "000677": {
-   "date": "2026-12-23",
-   "open": 1.69,
-   "high": 1.72,
-   "low": 1.64,
-   "close": 1.69,
-   "volume": 18480300.0,
-   "previousClose": 1.71,
-   "volumeShares": 18480300.0,
-   "signalVolumeShares": 21409500.0
+   "date": "2026-12-25",
+   "open": 1.68,
+   "high": 1.69,
+   "low": 1.52,
+   "close": 1.52,
+   "volume": 21518700.0,
+   "previousClose": 1.69,
+   "volumeShares": 21518700.0
   },
   "001226": {
-   "date": "2026-12-23",
-   "open": 44.59,
-   "high": 44.76,
-   "low": 42.68,
-   "close": 43.56,
-   "volume": 1124200.0,
-   "previousClose": 44.42,
-   "volumeShares": 1124200.0,
-   "signalVolumeShares": 1442600.0
+   "date": "2026-12-25",
+   "open": 44.6,
+   "high": 45.25,
+   "low": 43.4,
+   "close": 45.0,
+   "volume": 1190900.0,
+   "previousClose": 44.8,
+   "volumeShares": 1190900.0
   },
   "002323": {
-   "date": "2026-12-23",
-   "open": 1.14,
-   "high": 1.15,
-   "low": 1.09,
-   "close": 1.1,
-   "volume": 29762700.0,
-   "previousClose": 1.15,
-   "volumeShares": 29762700.0,
-   "signalVolumeShares": 42627700.0
+   "date": "2026-12-25",
+   "open": 1.08,
+   "high": 1.08,
+   "low": 1.02,
+   "close": 1.03,
+   "volume": 33813900.0,
+   "previousClose": 1.09,
+   "volumeShares": 33813900.0
   },
   "002512": {
-   "date": "2026-12-23",
-   "open": 3.9,
-   "high": 3.97,
-   "low": 3.82,
-   "close": 3.86,
-   "volume": 20440600.0,
-   "previousClose": 3.9,
-   "volumeShares": 20440600.0,
-   "signalVolumeShares": 20775000.0
+   "date": "2026-12-25",
+   "open": 3.84,
+   "high": 3.84,
+   "low": 3.64,
+   "close": 3.66,
+   "volume": 24013000.0,
+   "previousClose": 3.82,
+   "volumeShares": 24013000.0
   },
   "002569": {
-   "date": "2026-12-23",
-   "open": 10.35,
-   "high": 10.48,
-   "low": 9.88,
-   "close": 10.0,
-   "volume": 1062200.0,
-   "previousClose": 10.44,
-   "volumeShares": 1062200.0,
-   "signalVolumeShares": 581200.0
+   "date": "2026-12-25",
+   "open": 10.0,
+   "high": 10.09,
+   "low": 9.5,
+   "close": 9.63,
+   "volume": 601900.0,
+   "previousClose": 10.0,
+   "volumeShares": 601900.0
   },
   "002650": {
-   "date": "2026-12-23",
-   "open": 6.41,
-   "high": 6.58,
-   "low": 6.34,
-   "close": 6.5,
-   "volume": 3877700.0,
-   "previousClose": 6.54,
-   "volumeShares": 3877700.0,
-   "signalVolumeShares": 7352200.0
+   "date": "2026-12-25",
+   "open": 5.27,
+   "high": 5.74,
+   "low": 5.27,
+   "close": 5.27,
+   "volume": 14066200.0,
+   "previousClose": 5.85,
+   "volumeShares": 14066200.0
   },
   "002932": {
-   "date": "2026-12-23",
-   "open": 15.77,
-   "high": 15.77,
-   "low": 15.23,
-   "close": 15.3,
-   "volume": 643700.0,
-   "previousClose": 15.66,
-   "volumeShares": 643700.0,
-   "signalVolumeShares": 776800.0
+   "date": "2026-12-25",
+   "open": 15.12,
+   "high": 15.2,
+   "low": 14.81,
+   "close": 14.87,
+   "volume": 613800.0,
+   "previousClose": 15.12,
+   "volumeShares": 613800.0
   },
   "002991": {
-   "date": "2026-12-23",
-   "open": 42.51,
-   "high": 42.94,
-   "low": 41.82,
-   "close": 42.22,
-   "volume": 1382800.0,
-   "previousClose": 42.52,
-   "volumeShares": 1382800.0,
-   "signalVolumeShares": 1821300.0
+   "date": "2026-12-25",
+   "open": 41.7,
+   "high": 41.91,
+   "low": 40.96,
+   "close": 41.1,
+   "volume": 789100.0,
+   "previousClose": 41.7,
+   "volumeShares": 789100.0
   },
   "300092": {
-   "date": "2026-12-23",
-   "open": 11.74,
-   "high": 12.43,
-   "low": 11.64,
-   "close": 12.24,
-   "volume": 9962700.0,
-   "previousClose": 11.72,
-   "volumeShares": 9962700.0,
-   "signalVolumeShares": 3535900.0
+   "date": "2026-12-25",
+   "open": 12.06,
+   "high": 12.3,
+   "low": 11.85,
+   "close": 12.1,
+   "volume": 6358800.0,
+   "previousClose": 12.11,
+   "volumeShares": 6358800.0
   },
   "300173": {
-   "date": "2026-12-23",
-   "open": 3.49,
-   "high": 3.57,
-   "low": 3.46,
-   "close": 3.51,
-   "volume": 7813400.0,
-   "previousClose": 3.5,
-   "volumeShares": 7813400.0,
-   "signalVolumeShares": 6916200.0
+   "date": "2026-12-25",
+   "open": 3.55,
+   "high": 3.59,
+   "low": 3.25,
+   "close": 3.3,
+   "volume": 20575800.0,
+   "previousClose": 3.58,
+   "volumeShares": 20575800.0
   },
   "300460": {
-   "date": "2026-12-23",
-   "open": 8.43,
-   "high": 8.59,
-   "low": 8.22,
-   "close": 8.4,
-   "volume": 6981800.0,
-   "previousClose": 8.45,
-   "volumeShares": 6981800.0,
-   "signalVolumeShares": 5024500.0
+   "date": "2026-12-25",
+   "open": 8.6,
+   "high": 8.64,
+   "low": 7.5,
+   "close": 7.57,
+   "volume": 15877100.0,
+   "previousClose": 8.66,
+   "volumeShares": 15877100.0
   },
   "300787": {
-   "date": "2026-12-23",
-   "open": 15.18,
-   "high": 15.58,
-   "low": 14.8,
-   "close": 15.12,
-   "volume": 8848100.0,
-   "previousClose": 15.32,
-   "volumeShares": 8848100.0,
-   "signalVolumeShares": 8378900.0
+   "date": "2026-12-25",
+   "open": 15.88,
+   "high": 15.88,
+   "low": 14.82,
+   "close": 14.93,
+   "volume": 6953400.0,
+   "previousClose": 15.5,
+   "volumeShares": 6953400.0
   },
   "300793": {
-   "date": "2026-12-23",
-   "open": 12.41,
-   "high": 12.56,
-   "low": 12.09,
-   "close": 12.18,
-   "volume": 8694100.0,
-   "previousClose": 12.47,
-   "volumeShares": 8694100.0,
-   "signalVolumeShares": 12074400.0
+   "date": "2026-12-25",
+   "open": 12.28,
+   "high": 12.35,
+   "low": 11.51,
+   "close": 11.53,
+   "volume": 10543200.0,
+   "previousClose": 12.31,
+   "volumeShares": 10543200.0
   },
   "300983": {
-   "date": "2026-12-23",
-   "open": 34.75,
-   "high": 34.9,
-   "low": 33.66,
-   "close": 34.65,
-   "volume": 618600.0,
-   "previousClose": 34.95,
-   "volumeShares": 618600.0,
-   "signalVolumeShares": 715600.0
+   "date": "2026-12-25",
+   "open": 34.59,
+   "high": 34.59,
+   "low": 32.79,
+   "close": 33.12,
+   "volume": 926800.0,
+   "previousClose": 34.65,
+   "volumeShares": 926800.0
   },
   "301097": {
-   "date": "2026-12-23",
-   "open": 35.7,
-   "high": 36.6,
-   "low": 35.25,
-   "close": 35.77,
-   "volume": 966400.0,
-   "previousClose": 35.71,
-   "volumeShares": 966400.0,
-   "signalVolumeShares": 515000.0
+   "date": "2026-12-25",
+   "open": 36.4,
+   "high": 36.4,
+   "low": 34.21,
+   "close": 34.28,
+   "volume": 786600.0,
+   "previousClose": 36.26,
+   "volumeShares": 786600.0
   },
   "301332": {
-   "date": "2026-12-23",
-   "open": 7.43,
-   "high": 7.51,
-   "low": 7.33,
-   "close": 7.36,
-   "volume": 3672900.0,
-   "previousClose": 7.48,
-   "volumeShares": 3672900.0,
-   "signalVolumeShares": 4575100.0
+   "date": "2026-12-25",
+   "open": 7.28,
+   "high": 7.28,
+   "low": 7.06,
+   "close": 7.07,
+   "volume": 3547000.0,
+   "previousClose": 7.24,
+   "volumeShares": 3547000.0
   },
   "301386": {
-   "date": "2026-12-23",
-   "open": 21.18,
-   "high": 21.89,
-   "low": 20.8,
-   "close": 20.91,
-   "volume": 1746300.0,
-   "previousClose": 21.08,
-   "volumeShares": 1746300.0,
-   "signalVolumeShares": 779500.0
+   "date": "2026-12-25",
+   "open": 20.99,
+   "high": 20.99,
+   "low": 19.77,
+   "close": 19.94,
+   "volume": 1396000.0,
+   "previousClose": 20.82,
+   "volumeShares": 1396000.0
   },
   "301446": {
-   "date": "2026-12-23",
-   "open": 46.97,
-   "high": 47.41,
-   "low": 45.21,
-   "close": 45.68,
-   "volume": 581700.0,
-   "previousClose": 46.97,
-   "volumeShares": 581700.0,
-   "signalVolumeShares": 525900.0
+   "date": "2026-12-25",
+   "open": 47.47,
+   "high": 47.47,
+   "low": 43.8,
+   "close": 44.94,
+   "volume": 926800.0,
+   "previousClose": 46.57,
+   "volumeShares": 926800.0
   },
   "301589": {
-   "date": "2026-12-23",
-   "open": 157.72,
-   "high": 159.04,
-   "low": 156.16,
-   "close": 156.41,
-   "volume": 277400.0,
-   "previousClose": 158.1,
-   "volumeShares": 277400.0,
-   "signalVolumeShares": 334100.0
+   "date": "2026-12-25",
+   "open": 157.58,
+   "high": 161.91,
+   "low": 156.62,
+   "close": 157.73,
+   "volume": 294200.0,
+   "previousClose": 157.58,
+   "volumeShares": 294200.0
   },
   "600136": {
-   "date": "2026-12-23",
-   "open": 1.57,
-   "high": 1.63,
-   "low": 1.55,
-   "close": 1.58,
-   "volume": 18222400.0,
-   "previousClose": 1.56,
-   "volumeShares": 18222400.0,
-   "signalVolumeShares": 9860900.0
+   "date": "2026-12-25",
+   "open": 1.55,
+   "high": 1.55,
+   "low": 1.4,
+   "close": 1.4,
+   "volume": 48100300.0,
+   "previousClose": 1.55,
+   "volumeShares": 48100300.0
   },
   "600238": {
-   "date": "2026-12-23",
-   "open": 3.98,
-   "high": 3.98,
-   "low": 3.89,
-   "close": 3.91,
-   "volume": 1823400.0,
-   "previousClose": 3.98,
-   "volumeShares": 1823400.0,
-   "signalVolumeShares": 2855500.0
+   "date": "2026-12-25",
+   "open": 3.9,
+   "high": 3.92,
+   "low": 3.8,
+   "close": 3.8,
+   "volume": 2168000.0,
+   "previousClose": 3.9,
+   "volumeShares": 2168000.0
   },
   "600476": {
-   "date": "2026-12-23",
-   "open": 11.59,
-   "high": 11.75,
-   "low": 11.22,
-   "close": 11.32,
-   "volume": 1287300.0,
-   "previousClose": 11.72,
-   "volumeShares": 1287300.0,
-   "signalVolumeShares": 1578300.0
+   "date": "2026-12-25",
+   "open": 11.31,
+   "high": 11.31,
+   "low": 10.75,
+   "close": 10.84,
+   "volume": 848600.0,
+   "previousClose": 11.27,
+   "volumeShares": 848600.0
   },
   "600530": {
-   "date": "2026-12-23",
-   "open": 4.68,
-   "high": 4.78,
-   "low": 4.32,
-   "close": 4.38,
-   "volume": 10941800.0,
-   "previousClose": 4.73,
-   "volumeShares": 10941800.0,
-   "signalVolumeShares": 13475400.0
+   "date": "2026-12-25",
+   "open": 4.53,
+   "high": 4.63,
+   "low": 4.09,
+   "close": 4.18,
+   "volume": 11294100.0,
+   "previousClose": 4.54,
+   "volumeShares": 11294100.0
   },
   "600624": {
-   "date": "2026-12-23",
-   "open": 5.16,
-   "high": 5.22,
-   "low": 5.1,
-   "close": 5.12,
-   "volume": 2899100.0,
+   "date": "2026-12-25",
+   "open": 5.11,
+   "high": 5.12,
+   "low": 4.63,
+   "close": 4.63,
+   "volume": 12178700.0,
    "previousClose": 5.14,
-   "volumeShares": 2899100.0,
-   "signalVolumeShares": 2200500.0
+   "volumeShares": 12178700.0
   },
   "600753": {
-   "date": "2026-12-23",
-   "open": 12.72,
-   "high": 12.8,
-   "low": 12.41,
-   "close": 12.48,
-   "volume": 979200.0,
-   "previousClose": 12.8,
-   "volumeShares": 979200.0,
-   "signalVolumeShares": 1086200.0
+   "date": "2026-12-25",
+   "open": 12.56,
+   "high": 12.88,
+   "low": 12.5,
+   "close": 12.5,
+   "volume": 743200.0,
+   "previousClose": 12.62,
+   "volumeShares": 743200.0
   },
   "600894": {
-   "date": "2026-12-23",
-   "open": 7.65,
-   "high": 7.73,
-   "low": 7.61,
-   "close": 7.72,
-   "volume": 4907200.0,
-   "previousClose": 7.65,
-   "volumeShares": 4907200.0,
-   "signalVolumeShares": 3250300.0
+   "date": "2026-12-25",
+   "open": 7.67,
+   "high": 7.71,
+   "low": 7.65,
+   "close": 7.71,
+   "volume": 3022700.0,
+   "previousClose": 7.69,
+   "volumeShares": 3022700.0
   },
   "600927": {
-   "date": "2026-12-23",
+   "date": "2026-12-25",
    "open": 12.88,
-   "high": 13.03,
-   "low": 12.83,
-   "close": 12.86,
-   "volume": 2541900.0,
-   "previousClose": 12.93,
-   "volumeShares": 2541900.0,
-   "signalVolumeShares": 2594500.0
+   "high": 13.18,
+   "low": 12.88,
+   "close": 13.01,
+   "volume": 4003600.0,
+   "previousClose": 12.91,
+   "volumeShares": 4003600.0
   },
   "600928": {
-   "date": "2026-12-23",
-   "open": 3.62,
-   "high": 3.68,
-   "low": 3.61,
-   "close": 3.66,
-   "volume": 23169400.0,
-   "previousClose": 3.63,
-   "volumeShares": 23169400.0,
-   "signalVolumeShares": 22253900.0
+   "date": "2026-12-25",
+   "open": 3.63,
+   "high": 3.66,
+   "low": 3.63,
+   "close": 3.63,
+   "volume": 17409200.0,
+   "previousClose": 3.64,
+   "volumeShares": 17409200.0
   },
   "600939": {
-   "date": "2026-12-23",
-   "open": 2.57,
-   "high": 2.57,
-   "low": 2.5,
-   "close": 2.52,
-   "volume": 12628300.0,
-   "previousClose": 2.57,
-   "volumeShares": 12628300.0,
-   "signalVolumeShares": 10216600.0
+   "date": "2026-12-25",
+   "open": 2.48,
+   "high": 2.49,
+   "low": 2.39,
+   "close": 2.41,
+   "volume": 6857400.0,
+   "previousClose": 2.48,
+   "volumeShares": 6857400.0
   },
   "600960": {
-   "date": "2026-12-23",
-   "open": 4.13,
-   "high": 4.29,
-   "low": 4.08,
-   "close": 4.12,
-   "volume": 8273100.0,
-   "previousClose": 4.18,
-   "volumeShares": 8273100.0,
-   "signalVolumeShares": 9914400.0
+   "date": "2026-12-25",
+   "open": 4.2,
+   "high": 4.26,
+   "low": 4.0,
+   "close": 4.02,
+   "volume": 11697800.0,
+   "previousClose": 4.21,
+   "volumeShares": 11697800.0
   },
   "601528": {
-   "date": "2026-12-23",
-   "open": 5.4,
-   "high": 5.54,
-   "low": 5.38,
-   "close": 5.52,
-   "volume": 19305900.0,
-   "previousClose": 5.4,
-   "volumeShares": 19305900.0,
-   "signalVolumeShares": 16774300.0
+   "date": "2026-12-25",
+   "open": 5.44,
+   "high": 5.53,
+   "low": 5.43,
+   "close": 5.5,
+   "volume": 12967900.0,
+   "previousClose": 5.44,
+   "volumeShares": 12967900.0
   },
   "603231": {
-   "date": "2026-12-23",
-   "open": 17.79,
-   "high": 17.79,
-   "low": 17.41,
-   "close": 17.49,
-   "volume": 1051300.0,
-   "previousClose": 17.72,
-   "volumeShares": 1051300.0,
-   "signalVolumeShares": 1246300.0
+   "date": "2026-12-25",
+   "open": 17.53,
+   "high": 17.53,
+   "low": 17.13,
+   "close": 17.24,
+   "volume": 1089100.0,
+   "previousClose": 17.44,
+   "volumeShares": 1089100.0
   },
   "603261": {
-   "date": "2026-12-23",
-   "open": 53.44,
-   "high": 54.56,
-   "low": 48.64,
-   "close": 48.64,
-   "volume": 2497500.0,
-   "previousClose": 54.04,
-   "volumeShares": 2497500.0,
-   "signalVolumeShares": 1088100.0
+   "date": "2026-12-25",
+   "open": 39.4,
+   "high": 39.4,
+   "low": 39.4,
+   "close": 39.4,
+   "volume": 430900.0,
+   "previousClose": 43.78,
+   "volumeShares": 430900.0
   },
   "603311": {
-   "date": "2026-12-23",
-   "open": 26.11,
-   "high": 28.5,
-   "low": 25.84,
-   "close": 27.95,
-   "volume": 6189600.0,
-   "previousClose": 26.11,
-   "volumeShares": 6189600.0,
-   "signalVolumeShares": 3365400.0
+   "date": "2026-12-25",
+   "open": 30.0,
+   "high": 30.18,
+   "low": 26.64,
+   "close": 26.64,
+   "volume": 8372800.0,
+   "previousClose": 29.6,
+   "volumeShares": 8372800.0
   },
   "603515": {
-   "date": "2026-12-23",
-   "open": 15.7,
-   "high": 15.97,
-   "low": 15.61,
-   "close": 15.7,
-   "volume": 1184700.0,
-   "previousClose": 15.72,
-   "volumeShares": 1184700.0,
-   "signalVolumeShares": 1048400.0
+   "date": "2026-12-25",
+   "open": 15.8,
+   "high": 16.59,
+   "low": 15.7,
+   "close": 16.43,
+   "volume": 3174700.0,
+   "previousClose": 15.9,
+   "volumeShares": 3174700.0
   },
   "603689": {
-   "date": "2026-12-23",
-   "open": 7.74,
-   "high": 7.84,
-   "low": 7.71,
-   "close": 7.78,
-   "volume": 2898800.0,
-   "previousClose": 7.76,
-   "volumeShares": 2898800.0,
-   "signalVolumeShares": 3683700.0
+   "date": "2026-12-25",
+   "open": 7.67,
+   "high": 7.75,
+   "low": 7.64,
+   "close": 7.65,
+   "volume": 2659800.0,
+   "previousClose": 7.71,
+   "volumeShares": 2659800.0
   }
  },
  "trades": [
@@ -3311,10 +3235,34 @@
    "fees": 358.34,
    "backfill": false,
    "base": false
+  },
+  {
+   "date": "2026-12-24",
+   "equity": 99063.66,
+   "cash": 31553.66,
+   "holdingsValue": 67510.0,
+   "nav": 0.9906366,
+   "benchmarkNav": 0.98466434,
+   "nHoldings": 32,
+   "fees": 0.0,
+   "backfill": false,
+   "base": false
+  },
+  {
+   "date": "2026-12-25",
+   "equity": 96272.66,
+   "cash": 31553.66,
+   "holdingsValue": 64719.0,
+   "nav": 0.9627266,
+   "benchmarkNav": 0.97798381,
+   "nHoldings": 32,
+   "fees": 0.0,
+   "backfill": false,
+   "base": false
   }
  ],
  "latestTargets": {
-  "signalDate": "2026-12-23",
+  "signalDate": "2026-12-25",
   "weights": {},
   "scores": {},
   "ranks": {},
@@ -3322,9 +3270,9 @@
   "marketState": {
    "window": 20,
    "threshold": 0.5,
-   "validCount": 4596,
-   "aboveCount": 1774,
-   "breadth20": 0.38598782,
+   "validCount": 4597,
+   "aboveCount": 1073,
+   "breadth20": 0.2334131,
    "riskOn": false
   }
  },

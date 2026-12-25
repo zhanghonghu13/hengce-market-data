@@ -1,8 +1,8 @@
 {
  "version": "shadow-nobj-100k-v1",
  "status": "active",
- "generatedAt": "2026-12-23T16:06:06.056497+00:00",
- "dataAsOf": "2026-12-23",
+ "generatedAt": "2026-12-25T16:10:46.759202+00:00",
+ "dataAsOf": "2026-12-25",
  "deploymentDate": "2026-12-22",
  "strategy": {
   "name": "多因子改进版 · 10万影子盘",
@@ -11,357 +11,357 @@
   "execution": "每日更新名单；每5个交易日检查市场宽度，低于50%时空仓，否则按T日收盘信号在T+1未复权开盘价调仓；100股整手，佣金万3最低5元，卖出印花税万5，双边滑点5bp，信号日成交量上限10%"
  },
  "validation": {
-  "liveDays": 1,
+  "liveDays": 3,
   "backfillDays": 2,
   "targetDays": 120,
-  "progress": 0.008333333333333333
+  "progress": 0.025
  },
  "metrics": {
-  "totalReturn": -0.0071333999999999564,
-  "benchmarkReturn": -0.015348180000000045,
-  "excessReturn": 0.008214780000000088,
-  "maxDrawdown": 0.019855673359789883,
-  "equity": 99286.66,
+  "totalReturn": -0.03727340000000001,
+  "benchmarkReturn": -0.02201618999999999,
+  "excessReturn": -0.015257210000000021,
+  "maxDrawdown": 0.049609469091196234,
+  "equity": 96272.66,
   "cash": 31553.66,
-  "holdingsValue": 67733.0,
+  "holdingsValue": 64719.0,
   "totalFees": 548.34,
   "tradeCount": 102,
-  "liveDays": 1,
+  "liveDays": 3,
   "backfillDays": 2,
   "targetDays": 120,
-  "progress": 0.008333333333333333
+  "progress": 0.025
  },
  "holdings": [
   {
    "code": "000677",
    "name": "ST海龙",
    "shares": 1400,
-   "lastPrice": 1.69,
-   "marketValue": 2366.0,
+   "lastPrice": 1.52,
+   "marketValue": 2128.0,
    "costTotal": 2371.0,
-   "unrealizedPnl": -5.0,
-   "weight": 0.023829988842408435
+   "unrealizedPnl": -243.0,
+   "weight": 0.022103887022546172
   },
   {
    "code": "002323",
    "name": "*ST雅博",
    "shares": 2100,
-   "lastPrice": 1.1,
-   "marketValue": 2310.0,
+   "lastPrice": 1.03,
+   "marketValue": 2163.0,
    "costTotal": 2399.0,
-   "unrealizedPnl": -89.0,
-   "weight": 0.02326596543785439
+   "unrealizedPnl": -236.0,
+   "weight": 0.02246743779594331
   },
   {
    "code": "002512",
    "name": "ST达华",
    "shares": 600,
-   "lastPrice": 3.86,
-   "marketValue": 2316.0,
+   "lastPrice": 3.66,
+   "marketValue": 2196.0,
    "costTotal": 2345.0,
-   "unrealizedPnl": -29.0,
-   "weight": 0.02332639651691375
+   "unrealizedPnl": -149.0,
+   "weight": 0.022810214239432046
   },
   {
    "code": "002569",
    "name": "*ST步森",
    "shares": 200,
-   "lastPrice": 10.0,
-   "marketValue": 2000.0,
+   "lastPrice": 9.63,
+   "marketValue": 1926.0,
    "costTotal": 2077.0,
-   "unrealizedPnl": -77.0,
-   "weight": 0.02014369301978735
+   "unrealizedPnl": -151.0,
+   "weight": 0.02000567970179696
   },
   {
    "code": "002650",
    "name": "ST加加",
    "shares": 300,
-   "lastPrice": 6.5,
-   "marketValue": 1950.0,
+   "lastPrice": 5.27,
+   "marketValue": 1581.0,
    "costTotal": 1928.0,
-   "unrealizedPnl": 22.0,
-   "weight": 0.019640100694292666
+   "unrealizedPnl": -347.0,
+   "weight": 0.01642210779259657
   },
   {
    "code": "002694",
    "name": "*ST顾地",
    "shares": 800,
-   "lastPrice": 2.95,
-   "marketValue": 2360.0,
+   "lastPrice": 2.92,
+   "marketValue": 2336.0,
    "costTotal": 2309.0,
-   "unrealizedPnl": 51.0,
-   "weight": 0.023769557763349075
+   "unrealizedPnl": 27.0,
+   "weight": 0.02426441733302061
   },
   {
    "code": "002932",
    "name": "*ST明德",
    "shares": 100,
-   "lastPrice": 15.3,
-   "marketValue": 1530.0,
+   "lastPrice": 14.87,
+   "marketValue": 1487.0,
    "costTotal": 1583.0,
-   "unrealizedPnl": -53.0,
-   "weight": 0.015409925160137323
+   "unrealizedPnl": -96.0,
+   "weight": 0.015445714286901389
   },
   {
    "code": "300092",
    "name": "科新机电",
    "shares": 200,
-   "lastPrice": 12.24,
-   "marketValue": 2448.0,
+   "lastPrice": 12.1,
+   "marketValue": 2420.0,
    "costTotal": 2355.0,
-   "unrealizedPnl": 93.0,
-   "weight": 0.024655880256219717
+   "unrealizedPnl": 65.0,
+   "weight": 0.025136939189173747
   },
   {
    "code": "300173",
    "name": "ST福能",
    "shares": 700,
-   "lastPrice": 3.51,
-   "marketValue": 2457.0,
+   "lastPrice": 3.3,
+   "marketValue": 2310.0,
    "costTotal": 2448.0,
-   "unrealizedPnl": 9.0,
-   "weight": 0.02474652687480876
+   "unrealizedPnl": -138.0,
+   "weight": 0.023994351044211305
   },
   {
    "code": "300460",
    "name": "ST惠伦",
    "shares": 200,
-   "lastPrice": 8.4,
-   "marketValue": 1680.0,
+   "lastPrice": 7.57,
+   "marketValue": 1514.0,
    "costTotal": 1691.0,
-   "unrealizedPnl": -11.0,
-   "weight": 0.016920702136621373
+   "unrealizedPnl": -177.0,
+   "weight": 0.0157261677406649
   },
   {
    "code": "300787",
    "name": "海能实业",
    "shares": 100,
-   "lastPrice": 15.12,
-   "marketValue": 1512.0,
+   "lastPrice": 14.93,
+   "marketValue": 1493.0,
    "costTotal": 1524.0,
-   "unrealizedPnl": -12.0,
-   "weight": 0.015228631922959236
+   "unrealizedPnl": -31.0,
+   "weight": 0.015508037276626615
   },
   {
    "code": "300793",
    "name": "佳禾智能",
    "shares": 200,
-   "lastPrice": 12.18,
-   "marketValue": 2436.0,
+   "lastPrice": 11.53,
+   "marketValue": 2306.0,
    "costTotal": 2489.0,
-   "unrealizedPnl": -53.0,
-   "weight": 0.02453501809810099
+   "unrealizedPnl": -183.0,
+   "weight": 0.023952802384394487
   },
   {
    "code": "301332",
    "name": "德尔玛",
    "shares": 300,
-   "lastPrice": 7.36,
-   "marketValue": 2208.0,
+   "lastPrice": 7.07,
+   "marketValue": 2121.0,
    "costTotal": 2234.0,
-   "unrealizedPnl": -26.0,
-   "weight": 0.022238637093845236
+   "unrealizedPnl": -113.0,
+   "weight": 0.022031176867866743
   },
   {
    "code": "301386",
    "name": "未来电器",
    "shares": 100,
-   "lastPrice": 20.91,
-   "marketValue": 2091.0,
+   "lastPrice": 19.94,
+   "marketValue": 1994.0,
    "costTotal": 2124.0,
-   "unrealizedPnl": -33.0,
-   "weight": 0.021060231052187676
+   "unrealizedPnl": -130.0,
+   "weight": 0.020712006918682833
   },
   {
    "code": "600136",
    "name": "ST明诚",
    "shares": 1500,
-   "lastPrice": 1.58,
-   "marketValue": 2370.0,
+   "lastPrice": 1.4,
+   "marketValue": 2100.0,
    "costTotal": 2360.0,
-   "unrealizedPnl": 10.0,
-   "weight": 0.02387027622844801
+   "unrealizedPnl": -260.0,
+   "weight": 0.02181304640382846
   },
   {
    "code": "600238",
    "name": "ST椰岛",
    "shares": 600,
-   "lastPrice": 3.91,
-   "marketValue": 2346.0,
+   "lastPrice": 3.8,
+   "marketValue": 2280.0,
    "costTotal": 2393.0,
-   "unrealizedPnl": -47.0,
-   "weight": 0.02362855191221056
+   "unrealizedPnl": -113.0,
+   "weight": 0.023682736095585185
   },
   {
    "code": "600289",
    "name": "ST信通",
    "shares": 500,
-   "lastPrice": 4.82,
-   "marketValue": 2410.0,
+   "lastPrice": 4.46,
+   "marketValue": 2230.0,
    "costTotal": 2529.0,
-   "unrealizedPnl": -119.0,
-   "weight": 0.024273150088843756
+   "unrealizedPnl": -299.0,
+   "weight": 0.02316337784787498
   },
   {
    "code": "600365",
    "name": "ST通葡",
    "shares": 900,
-   "lastPrice": 2.76,
-   "marketValue": 2484.0,
+   "lastPrice": 2.62,
+   "marketValue": 2358.0,
    "costTotal": 2583.0,
-   "unrealizedPnl": -99.0,
-   "weight": 0.025018466730575888
+   "unrealizedPnl": -225.0,
+   "weight": 0.0244929349620131
   },
   {
    "code": "600476",
    "name": "*ST湘邮",
    "shares": 200,
-   "lastPrice": 11.32,
-   "marketValue": 2264.0,
+   "lastPrice": 10.84,
+   "marketValue": 2168.0,
    "costTotal": 2325.0,
-   "unrealizedPnl": -61.0,
-   "weight": 0.02280266049839928
+   "unrealizedPnl": -157.0,
+   "weight": 0.022519373620714333
   },
   {
    "code": "600530",
    "name": "ST交昂",
    "shares": 500,
-   "lastPrice": 4.38,
-   "marketValue": 2190.0,
+   "lastPrice": 4.18,
+   "marketValue": 2090.0,
    "costTotal": 2345.0,
-   "unrealizedPnl": -155.0,
-   "weight": 0.022057343856667147
+   "unrealizedPnl": -255.0,
+   "weight": 0.02170917475428642
   },
   {
    "code": "600624",
    "name": "ST复华",
    "shares": 400,
-   "lastPrice": 5.12,
-   "marketValue": 2048.0,
+   "lastPrice": 4.63,
+   "marketValue": 1852.0,
    "costTotal": 2069.0,
-   "unrealizedPnl": -21.0,
-   "weight": 0.020627141652262246
+   "unrealizedPnl": -217.0,
+   "weight": 0.01923702949518586
   },
   {
    "code": "600753",
    "name": "ST海钦",
    "shares": 100,
-   "lastPrice": 12.48,
-   "marketValue": 1248.0,
+   "lastPrice": 12.5,
+   "marketValue": 1250.0,
    "costTotal": 1278.0,
-   "unrealizedPnl": -30.0,
-   "weight": 0.012569664444347307
+   "unrealizedPnl": -28.0,
+   "weight": 0.012983956192755036
   },
   {
    "code": "600894",
    "name": "广日股份",
    "shares": 300,
-   "lastPrice": 7.72,
-   "marketValue": 2316.0,
+   "lastPrice": 7.71,
+   "marketValue": 2313.0,
    "costTotal": 2300.0,
-   "unrealizedPnl": 16.0,
-   "weight": 0.02332639651691375
+   "unrealizedPnl": 13.0,
+   "weight": 0.024025512539073916
   },
   {
    "code": "600927",
    "name": "永安期货",
    "shares": 100,
-   "lastPrice": 12.86,
-   "marketValue": 1286.0,
+   "lastPrice": 13.01,
+   "marketValue": 1301.0,
    "costTotal": 1294.0,
-   "unrealizedPnl": -8.0,
-   "weight": 0.012952394611723267
+   "unrealizedPnl": 7.0,
+   "weight": 0.01351370160541944
   },
   {
    "code": "600928",
    "name": "西安银行",
    "shares": 600,
-   "lastPrice": 3.66,
-   "marketValue": 2196.0,
+   "lastPrice": 3.63,
+   "marketValue": 2178.0,
    "costTotal": 2177.0,
-   "unrealizedPnl": 19.0,
-   "weight": 0.02211777493572651
+   "unrealizedPnl": 1.0,
+   "weight": 0.022623245270256373
   },
   {
    "code": "600939",
    "name": "重庆建工",
    "shares": 900,
-   "lastPrice": 2.52,
-   "marketValue": 2268.0,
+   "lastPrice": 2.41,
+   "marketValue": 2169.0,
    "costTotal": 2318.0,
-   "unrealizedPnl": -50.0,
-   "weight": 0.022842947884438854
+   "unrealizedPnl": -149.0,
+   "weight": 0.022529760785668537
   },
   {
    "code": "600960",
    "name": "渤海汽车",
    "shares": 600,
-   "lastPrice": 4.12,
-   "marketValue": 2472.0,
+   "lastPrice": 4.02,
+   "marketValue": 2412.0,
    "costTotal": 2483.0,
-   "unrealizedPnl": -11.0,
-   "weight": 0.024897604572457165
+   "unrealizedPnl": -71.0,
+   "weight": 0.025053841869540117
   },
   {
    "code": "601528",
    "name": "瑞丰银行",
    "shares": 400,
-   "lastPrice": 5.52,
-   "marketValue": 2208.0,
+   "lastPrice": 5.5,
+   "marketValue": 2200.0,
    "costTotal": 2165.0,
-   "unrealizedPnl": 43.0,
-   "weight": 0.022238637093845236
+   "unrealizedPnl": 35.0,
+   "weight": 0.02285176289924886
   },
   {
    "code": "603231",
    "name": "索宝蛋白",
    "shares": 100,
-   "lastPrice": 17.49,
-   "marketValue": 1749.0,
+   "lastPrice": 17.24,
+   "marketValue": 1724.0,
    "costTotal": 1785.0,
-   "unrealizedPnl": -36.0,
-   "weight": 0.01761565954580404
+   "unrealizedPnl": -61.0,
+   "weight": 0.017907472381047743
   },
   {
    "code": "603515",
    "name": "欧普照明",
    "shares": 100,
-   "lastPrice": 15.7,
-   "marketValue": 1570.0,
+   "lastPrice": 16.43,
+   "marketValue": 1643.0,
    "costTotal": 1576.0,
-   "unrealizedPnl": -6.0,
-   "weight": 0.01581279902053307
+   "unrealizedPnl": 67.0,
+   "weight": 0.017066112019757218
   },
   {
    "code": "603689",
    "name": "皖天然气",
    "shares": 300,
-   "lastPrice": 7.78,
-   "marketValue": 2334.0,
+   "lastPrice": 7.65,
+   "marketValue": 2295.0,
    "costTotal": 2327.0,
-   "unrealizedPnl": 7.0,
-   "weight": 0.02350768975409184
+   "unrealizedPnl": -32.0,
+   "weight": 0.023838543569898243
   },
   {
    "code": "603869",
    "name": "ST智知",
    "shares": 300,
-   "lastPrice": 7.7,
-   "marketValue": 2310.0,
+   "lastPrice": 7.27,
+   "marketValue": 2181.0,
    "costTotal": 2396.0,
-   "unrealizedPnl": -86.0,
-   "weight": 0.02326596543785439
+   "unrealizedPnl": -215.0,
+   "weight": 0.022654406765118984
   }
  ],
  "targets": [],
- "targetSignalDate": "2026-12-23",
+ "targetSignalDate": "2026-12-25",
  "riskOn": false,
  "marketState": {
   "window": 20,
   "threshold": 0.5,
-  "validCount": 4596,
-  "aboveCount": 1774,
-  "breadth20": 0.38598782,
+  "validCount": 4597,
+  "aboveCount": 1073,
+  "breadth20": 0.2334131,
   "riskOn": false
  },
  "pendingRebalance": false,
@@ -1705,6 +1705,30 @@
    "benchmarkNav": 0.98465182,
    "nHoldings": 32,
    "fees": 358.34,
+   "backfill": false,
+   "base": false
+  },
+  {
+   "date": "2026-12-24",
+   "equity": 99063.66,
+   "cash": 31553.66,
+   "holdingsValue": 67510.0,
+   "nav": 0.9906366,
+   "benchmarkNav": 0.98466434,
+   "nHoldings": 32,
+   "fees": 0.0,
+   "backfill": false,
+   "base": false
+  },
+  {
+   "date": "2026-12-25",
+   "equity": 96272.66,
+   "cash": 31553.66,
+   "holdingsValue": 64719.0,
+   "nav": 0.9627266,
+   "benchmarkNav": 0.97798381,
+   "nHoldings": 32,
+   "fees": 0.0,
    "backfill": false,
    "base": false
   }
